@@ -1,0 +1,669 @@
+@page "/vehicles"
+@using CokeOvenMonitoringSystem.Shared.Models
+@using System.Globalization
+
+<PageTitle>车辆监控 - 焦炉车辆监控系统</PageTitle>
+
+<div class="vehicles-page">
+    <div class="page-header">
+        <h1>🚗 车辆监控</h1>
+        <div class="page-actions">
+            <button class="btn btn-primary" @onclick="RefreshData">
+                <span class="bi bi-arrow-clockwise"></span> 刷新
+            </button>
+        </div>
+    </div>
+
+    <div class="vehicles-container">
+        <!-- 车辆列表 -->
+        <div class="vehicles-list-section">
+            <h2 class="section-title">车辆列表</h2>
+            <div class="vehicles-table-container">
+                <table class="vehicles-table">
+                    <thead>
+                        <tr>
+                            <th>车号</th>
+                            <th>车辆名称</th>
+                            <th>类型</th>
+                            <th>状态</th>
+                            <th>位置</th>
+                            <th>速度</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var vehicle in Vehicles)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="vehicle-code">@vehicle.Code</span>
+                                </td>
+                                <td>@vehicle.Name</td>
+                                <td>
+                                    <span class="vehicle-type-badge">@GetVehicleTypeText(vehicle.Type)</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge @GetStatusBadgeClass(vehicle.Status)">
+                                        @GetStatusText(vehicle.Status)
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (Positions.ContainsKey(vehicle.Code))
+                                    {
+                                        <span class="position-value">
+                                            @Positions[vehicle.Code].Address.ToString("F0", CultureInfo.InvariantCulture) mm
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">--</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (Positions.ContainsKey(vehicle.Code))
+                                    {
+                                        <span class="speed-value">
+                                            @Positions[vehicle.Code].Speed.ToString("F1", CultureInfo.InvariantCulture) mm/s
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">--</span>
+                                    }
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-info" @onclick="() => ShowVehicleDetail(vehicle)">
+                                        详情
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 车辆详情面板 -->
+        @if (SelectedVehicle != null)
+        {
+            <div class="vehicle-detail-panel">
+                <div class="detail-header">
+                    <h3>车辆详情 - @SelectedVehicle.Code</h3>
+                    <button class="btn btn-close" @onclick="CloseDetail">×</button>
+                </div>
+                <div class="detail-body">
+                    <div class="detail-section">
+                        <h4>基本信息</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">车辆代码:</span>
+                                <span class="detail-value">@SelectedVehicle.Code</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">车辆名称:</span>
+                                <span class="detail-value">@SelectedVehicle.Name</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">车辆类型:</span>
+                                <span class="detail-value">@GetVehicleTypeText(SelectedVehicle.Type)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">状态:</span>
+                                <span class="detail-value">
+                                    <span class="status-badge @GetStatusBadgeClass(SelectedVehicle.Status)">
+                                        @GetStatusText(SelectedVehicle.Status)
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Positions.ContainsKey(SelectedVehicle.Code))
+                    {
+                        var pos = Positions[SelectedVehicle.Code];
+                        <div class="detail-section">
+                            <h4>位置信息</h4>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">炉区:</span>
+                                    <span class="detail-value">@pos.AreaNumber</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">炉号:</span>
+                                    <span class="detail-value">@pos.DisplayOvenNumber</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">当前位置:</span>
+                                    <span class="detail-value">@pos.Address.ToString("F0", CultureInfo.InvariantCulture) mm</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">目标位置:</span>
+                                    <span class="detail-value">@pos.TargetAddress.ToString("F0", CultureInfo.InvariantCulture) mm</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">速度:</span>
+                                    <span class="detail-value">@pos.Speed.ToString("F1", CultureInfo.InvariantCulture) mm/s</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">方向:</span>
+                                    <span class="detail-value">@GetDirectionText(pos.Direction)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">到位状态:</span>
+                                    <span class="detail-value">
+                                        <span class="status-badge @(pos.IsInPosition ? "status-online" : "status-offline")">
+                                            @(pos.IsInPosition ? "到位" : "未到位")
+                                        </span>
+                                    </span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">运行模式:</span>
+                                    <span class="detail-value">
+                                        @(pos.IsAutoMode ? "自动" : "手动")
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Signals.ContainsKey(SelectedVehicle.Code))
+                    {
+                        var signal = Signals[SelectedVehicle.Code];
+                        <div class="detail-section">
+                            <h4>信号状态</h4>
+                            <div class="signals-grid">
+                                @if (SelectedVehicle.Type == VehicleType.PusherCar)
+                                {
+                                    <div class="signal-item">
+                                        <span class="signal-label">焦杆前进:</span>
+                                        <span class="signal-indicator @(signal.PusherRodForward ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">焦杆后退:</span>
+                                        <span class="signal-indicator @(signal.PusherRodBackward ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">推车落钩:</span>
+                                        <span class="signal-indicator @(signal.PusherHookDown ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">推车抬钩:</span>
+                                        <span class="signal-indicator @(signal.PusherHookUp ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">推焦车到位:</span>
+                                        <span class="signal-indicator @(signal.PusherInPosition ? "on" : "off")"></span>
+                                    </div>
+                                }
+                                @if (SelectedVehicle.Type == VehicleType.CokeGuideCar)
+                                {
+                                    <div class="signal-item">
+                                        <span class="signal-label">拦焦车到位:</span>
+                                        <span class="signal-indicator @(signal.GuideCarInPosition ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">焦槽到位:</span>
+                                        <span class="signal-indicator @(signal.CokeChuteInPosition ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">允许推焦:</span>
+                                        <span class="signal-indicator @(signal.PushingAllowed ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">拦车落钩:</span>
+                                        <span class="signal-indicator @(signal.GuideHookDown ? "on" : "off")"></span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-label">拦车抬钩:</span>
+                                        <span class="signal-indicator @(signal.GuideHookUp ? "on" : "off")"></span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<Vehicle> Vehicles = new();
+    private Dictionary<string, VehiclePosition> Positions = new();
+    private Dictionary<string, VehicleSignal> Signals = new();
+    private Vehicle? SelectedVehicle;
+
+    protected override void OnInitialized()
+    {
+        InitializeSampleData();
+        
+        // 模拟实时数据更新
+        var timer = new System.Threading.Timer(UpdateData, null, 1000, 1000);
+    }
+
+    private void InitializeSampleData()
+    {
+        // 初始化车辆数据
+        Vehicles = new List<Vehicle>
+        {
+            new() { Id = 1, Code = "T1", Name = "推焦车1号", Type = VehicleType.PusherCar, Status = VehicleStatus.Running, IsActive = true },
+            new() { Id = 2, Code = "T2", Name = "推焦车2号", Type = VehicleType.PusherCar, Status = VehicleStatus.Online, IsActive = true },
+            new() { Id = 3, Code = "L1", Name = "拦焦车1号", Type = VehicleType.CokeGuideCar, Status = VehicleStatus.Running, IsActive = true },
+            new() { Id = 4, Code = "L2", Name = "拦焦车2号", Type = VehicleType.CokeGuideCar, Status = VehicleStatus.Online, IsActive = true },
+            new() { Id = 5, Code = "X1", Name = "熄焦车1号", Type = VehicleType.QuenchingCar, Status = VehicleStatus.Running, IsActive = true },
+            new() { Id = 6, Code = "X2", Name = "熄焦车2号", Type = VehicleType.QuenchingCar, Status = VehicleStatus.Maintenance, IsActive = false },
+            new() { Id = 7, Code = "M1", Name = "装煤车1号", Type = VehicleType.CoalChargingCar, Status = VehicleStatus.Online, IsActive = true },
+            new() { Id = 8, Code = "C1", Name = "除尘车1号", Type = VehicleType.DustCollectingCar, Status = VehicleStatus.Online, IsActive = true }
+        };
+
+        // 初始化位置和信号数据
+        var random = new Random();
+        foreach (var vehicle in Vehicles)
+        {
+            Positions[vehicle.Code] = new VehiclePosition
+            {
+                VehicleId = vehicle.Id,
+                VehicleCode = vehicle.Code,
+                VehicleName = vehicle.Name,
+                AreaNumber = 1,
+                OvenNumber = random.Next(1, 51),
+                DisplayOvenNumber = random.Next(1, 51).ToString(),
+                Address = random.Next(10000, 100000),
+                TargetAddress = random.Next(10000, 100000),
+                Direction = (VehicleDirection)random.Next(1, 4),
+                Speed = random.NextDouble() * 50,
+                IsInPosition = random.NextDouble() > 0.5,
+                IsManualMode = false,
+                IsAutoMode = true,
+                UpdateTime = DateTime.Now
+            };
+
+            Signals[vehicle.Code] = new VehicleSignal
+            {
+                VehicleId = vehicle.Id,
+                VehicleCode = vehicle.Code,
+                PusherRodForward = random.NextDouble() > 0.5,
+                PusherRodBackward = random.NextDouble() > 0.5,
+                PusherHookDown = random.NextDouble() > 0.5,
+                PusherHookUp = random.NextDouble() > 0.5,
+                PusherInPosition = random.NextDouble() > 0.5,
+                GuideCarInPosition = random.NextDouble() > 0.5,
+                CokeChuteInPosition = random.NextDouble() > 0.5,
+                PushingAllowed = random.NextDouble() > 0.5,
+                GuideHookDown = random.NextDouble() > 0.5,
+                GuideHookUp = random.NextDouble() > 0.5,
+                UpdateTime = DateTime.Now
+            };
+        }
+    }
+
+    private void UpdateData(object? state)
+    {
+        // 模拟数据更新
+        var random = new Random();
+        foreach (var vehicle in Vehicles)
+        {
+            if (Positions.ContainsKey(vehicle.Code))
+            {
+                var pos = Positions[vehicle.Code];
+                pos.Address += random.Next(-50, 50);
+                pos.Speed = Math.Max(0, pos.Speed + random.NextDouble() * 5 - 2.5);
+                pos.UpdateTime = DateTime.Now;
+            }
+
+            if (Signals.ContainsKey(vehicle.Code))
+            {
+                var signal = Signals[vehicle.Code];
+                signal.UpdateTime = DateTime.Now;
+            }
+        }
+
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void RefreshData()
+    {
+        InitializeSampleData();
+    }
+
+    private void ShowVehicleDetail(Vehicle vehicle)
+    {
+        SelectedVehicle = vehicle;
+    }
+
+    private void CloseDetail()
+    {
+        SelectedVehicle = null;
+    }
+
+    private string GetVehicleTypeText(VehicleType type) => type switch
+    {
+        VehicleType.PusherCar => "推焦车",
+        VehicleType.CokeGuideCar => "拦焦车",
+        VehicleType.QuenchingCar => "熄焦车",
+        VehicleType.CoalChargingCar => "装煤车",
+        VehicleType.DustCollectingCar => "除尘车",
+        VehicleType.DryQuenchingCar => "干熄焦车",
+        VehicleType.SmokeGuideCar => "导烟车",
+        _ => "未知"
+    };
+
+    private string GetStatusText(VehicleStatus status) => status switch
+    {
+        VehicleStatus.Offline => "离线",
+        VehicleStatus.Online => "在线",
+        VehicleStatus.Running => "运行中",
+        VehicleStatus.Stopped => "停止",
+        VehicleStatus.Fault => "故障",
+        VehicleStatus.Maintenance => "维护中",
+        _ => "未知"
+    };
+
+    private string GetStatusBadgeClass(VehicleStatus status) => status switch
+    {
+        VehicleStatus.Offline => "status-offline",
+        VehicleStatus.Online => "status-online",
+        VehicleStatus.Running => "status-running",
+        VehicleStatus.Stopped => "status-stopped",
+        VehicleStatus.Fault => "status-fault",
+        VehicleStatus.Maintenance => "status-maintenance",
+        _ => "status-offline"
+    };
+
+    private string GetDirectionText(VehicleDirection direction) => direction switch
+    {
+        VehicleDirection.Unknown => "未知",
+        VehicleDirection.Forward => "正向",
+        VehicleDirection.Reverse => "反向",
+        VehicleDirection.Stop => "停止",
+        _ => "未知"
+    };
+}
+
+<style>
+    .vehicles-page {
+        padding: 1.5rem;
+        background-color: #f8fafc;
+        min-height: calc(100vh - 12rem);
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .page-header h1 {
+        color: #1e293b;
+        margin: 0;
+    }
+
+    .page-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .vehicles-container {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1.5rem;
+    }
+
+    .vehicles-list-section {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+        color: #334155;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+    }
+
+    .vehicles-table-container {
+        overflow-x: auto;
+    }
+
+    .vehicles-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .vehicles-table th {
+        background-color: #f1f5f9;
+        color: #475569;
+        padding: 0.75rem;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .vehicles-table td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .vehicles-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .vehicle-code {
+        font-weight: bold;
+        color: #3b82f6;
+    }
+
+    .vehicle-type-badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        background-color: #e0e7ff;
+        color: #4338ca;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .status-badge.status-offline {
+        background-color: #f1f5f9;
+        color: #64748b;
+    }
+
+    .status-badge.status-online {
+        background-color: #dcfce7;
+        color: #166534;
+    }
+
+    .status-badge.status-running {
+        background-color: #dbeafe;
+        color: #1e40af;
+    }
+
+    .status-badge.status-stopped {
+        background-color: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-badge.status-fault {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
+
+    .status-badge.status-maintenance {
+        background-color: #ffedd5;
+        color: #9a3412;
+    }
+
+    .position-value,
+    .speed-value {
+        font-family: monospace;
+        color: #0f172a;
+    }
+
+    .text-muted {
+        color: #94a3b8;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+    .btn-primary {
+        background-color: #3b82f6;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #2563eb;
+    }
+
+    .btn-info {
+        background-color: #06b6d4;
+        color: white;
+    }
+
+    .btn-info:hover {
+        background-color: #0891b2;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #64748b;
+    }
+
+    .btn-close:hover {
+        color: #0f172a;
+    }
+
+    .vehicle-detail-panel {
+        width: 400px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: 1px solid #e2e8f0;
+        max-height: calc(100vh - 14rem);
+        overflow-y: auto;
+    }
+
+    .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+    }
+
+    .detail-header h3 {
+        margin: 0;
+        color: #1e293b;
+    }
+
+    .detail-body {
+        padding: 1.5rem;
+    }
+
+    .detail-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .detail-section h4 {
+        color: #475569;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .detail-label {
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    .detail-value {
+        color: #1e293b;
+        font-weight: 500;
+    }
+
+    .signals-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .signal-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem;
+        background-color: #f8fafc;
+        border-radius: 4px;
+    }
+
+    .signal-label {
+        color: #475569;
+        font-size: 0.85rem;
+    }
+
+    .signal-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid #cbd5e1;
+    }
+
+    .signal-indicator.on {
+        background-color: #22c55e;
+        border-color: #16a34a;
+        box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+    }
+
+    .signal-indicator.off {
+        background-color: #cbd5e1;
+    }
+
+    @media (max-width: 1200px) {
+        .vehicles-container {
+            grid-template-columns: 1fr;
+        }
+
+        .vehicle-detail-panel {
+            width: 100%;
+        }
+    }
+</style>

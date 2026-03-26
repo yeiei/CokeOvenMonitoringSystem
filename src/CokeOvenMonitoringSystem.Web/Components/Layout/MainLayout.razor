@@ -1,0 +1,108 @@
+@inherits LayoutComponentBase
+@using System.Globalization
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <span class="system-title">🔥 焦炉车辆定位联锁监控系统</span>
+            <span class="current-time">@DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)</span>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+
+        <div class="status-bar px-4">
+            <span class="status-item">
+                <span class="status-indicator status-online"></span>
+                PLC 连接: 在线
+            </span>
+            <span class="status-item">
+                <span class="status-indicator status-online"></span>
+                数据库: 连接正常
+            </span>
+            <span class="status-item">
+                版本: 1.0.0
+            </span>
+            <span class="status-item">
+                用户: 管理员
+            </span>
+        </div>
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    发生未处理的错误。
+    <a href="" class="reload">重新加载</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+<style>
+    .top-row {
+        background-color: #1a1a2e;
+        border-bottom: 1px solid #d6d5d5;
+        justify-content: space-between;
+        align-items: center;
+        height: 3.5rem;
+        display: flex;
+    }
+
+    .system-title {
+        color: #ff6b35;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .current-time {
+        color: #fff;
+        font-family: monospace;
+    }
+
+    .status-bar {
+        background-color: #2d3436;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #444;
+    }
+
+    .status-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .status-online {
+        background-color: #2ecc71;
+        animation: pulse 2s infinite;
+    }
+
+    .status-offline {
+        background-color: #e74c3c;
+    }
+
+    @keyframes pulse {
+        0% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.5;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+</style>

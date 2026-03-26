@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "Hash": "JWnBFtAlE4HkBFULXzNB9zDP7yLO6qNUpcOiOi/zfTM=",
+  "Source": "FourCarInterlock.Web",
+  "BasePath": "_content/FourCarInterlock.Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "FourCarInterlock.Web/wwwroot",
+      "Source": "FourCarInterlock.Web",
+      "ContentRoot": "/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot/",
+      "BasePath": "_content/FourCarInterlock.Web",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot/css/style.css",
+      "SourceId": "FourCarInterlock.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot/",
+      "BasePath": "_content/FourCarInterlock.Web",
+      "RelativePath": "css/style.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/style.css"
+    },
+    {
+      "Identity": "/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot/index.html",
+      "SourceId": "FourCarInterlock.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot/",
+      "BasePath": "_content/FourCarInterlock.Web",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    },
+    {
+      "Identity": "/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot/js/app.js",
+      "SourceId": "FourCarInterlock.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot/",
+      "BasePath": "_content/FourCarInterlock.Web",
+      "RelativePath": "js/app.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/js/app.js"
+    }
+  ]
+}

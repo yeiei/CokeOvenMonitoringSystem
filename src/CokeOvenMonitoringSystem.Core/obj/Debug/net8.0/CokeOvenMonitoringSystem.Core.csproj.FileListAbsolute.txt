@@ -1,0 +1,15 @@
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOvenMonitoringSystem.Core.csproj.AssemblyReference.cache
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOvenMonitoringSystem.Core.GeneratedMSBuildEditorConfig.editorconfig
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOvenMonitoringSystem.Core.AssemblyInfoInputs.cache
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOvenMonitoringSystem.Core.AssemblyInfo.cs
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOvenMonitoringSystem.Core.csproj.CoreCompileInputs.cache
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/bin/Debug/net8.0/CokeOvenMonitoringSystem.Core.deps.json
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/bin/Debug/net8.0/CokeOvenMonitoringSystem.Core.dll
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/bin/Debug/net8.0/CokeOvenMonitoringSystem.Core.pdb
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/bin/Debug/net8.0/CokeOvenMonitoringSystem.Shared.dll
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/bin/Debug/net8.0/CokeOvenMonitoringSystem.Shared.pdb
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOven.6CE1DB60.Up2Date
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOvenMonitoringSystem.Core.dll
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/refint/CokeOvenMonitoringSystem.Core.dll
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/CokeOvenMonitoringSystem.Core.pdb
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Core/obj/Debug/net8.0/ref/CokeOvenMonitoringSystem.Core.dll

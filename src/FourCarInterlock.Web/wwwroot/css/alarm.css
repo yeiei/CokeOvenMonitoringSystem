@@ -1,0 +1,197 @@
+/* 故障报警界面样式 */
+
+.alarm-page {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+/* 统计卡片行 */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-card .stat-icon {
+    font-size: 36px;
+}
+
+.stat-card .stat-count {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.stat-card .stat-label {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.stat-card.critical {
+    border-color: var(--danger-color);
+    background: rgba(255, 51, 102, 0.05);
+}
+
+.stat-card.critical .stat-count { color: var(--danger-color); }
+
+.stat-card.error {
+    border-color: #ff6644;
+    background: rgba(255, 102, 68, 0.05);
+}
+
+.stat-card.error .stat-count { color: #ff6644; }
+
+.stat-card.warning {
+    border-color: var(--warning-color);
+    background: rgba(255, 204, 0, 0.05);
+}
+
+.stat-card.warning .stat-count { color: var(--warning-color); }
+
+.stat-card.info {
+    border-color: var(--primary-color);
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.stat-card.info .stat-count { color: var(--primary-color); }
+
+/* 故障区块 */
+.fault-section {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-header h2 {
+    font-size: 16px;
+    color: var(--primary-color);
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-controls select {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* 表格样式 */
+.fault-table table,
+.obstacle-table table,
+.external-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fault-table th,
+.fault-table td,
+.obstacle-table th,
+.obstacle-table td,
+.external-table th,
+.external-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fault-table th,
+.obstacle-table th,
+.external-table th {
+    background: rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.fault-table td,
+.obstacle-table td,
+.external-table td {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.fault-table tr:hover,
+.obstacle-table tr:hover,
+.external-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.level-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.level-badge.critical {
+    background: rgba(255, 51, 102, 0.2);
+    color: var(--danger-color);
+}
+
+.level-badge.error {
+    background: rgba(255, 102, 68, 0.2);
+    color: #ff6644;
+}
+
+.level-badge.warning {
+    background: rgba(255, 204, 0, 0.2);
+    color: var(--warning-color);
+}
+
+.mono {
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: var(--primary-color);
+}
+
+td.warning {
+    color: var(--warning-color);
+    font-weight: bold;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时数据 - 焦炉车辆作业管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/data.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aspnet-signalr/1.1.4/signalr.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="system-title">焦炉车辆作业管理系统</h1>
+            </div>
+            <div class="header-center">
+                <nav class="nav-tabs">
+                    <a href="index.html" class="nav-tab">主界面</a>
+                    <a href="status.html" class="nav-tab">焦车状态</a>
+                    <a href="data.html" class="nav-tab active">实时数据</a>
+                    <a href="alarm.html" class="nav-tab">故障报警</a>
+                    <a href="plan.html" class="nav-tab">推焦计划</a>
+                    <a href="record.html" class="nav-tab">推焦计划</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="time-display" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content data-page">
+            <!-- 推焦车数据面板 -->
+            <div class="data-panel" id="pusherPanel">
+                <div class="panel-header">
+                    <h2>推焦车</h2>
+                    <span class="vehicle-code">T1</span>
+                </div>
+                <div class="panel-body">
+                    <div class="data-group">
+                        <div class="data-row">
+                            <span class="label">焦杆</span>
+                            <span class="value" id="pusherCokeRod">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">焦杆行程</span>
+                            <span class="value" id="pusherRodStroke">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">焦杆前进</span>
+                            <span class="indicator" id="pusherRodForward"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">焦杆后退</span>
+                            <span class="indicator" id="pusherRodBackward"></span>
+                        </div>
+                    </div>
+                    <div class="data-group">
+                        <div class="data-row">
+                            <span class="label">摘门机</span>
+                            <span class="value" id="pusherDoorOpener">--</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">摘门走行</span>
+                            <span class="value" id="pusherDoorTravel">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">目标</span>
+                            <span class="value" id="pusherDoorTarget">--</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">允许摘门</span>
+                            <span class="indicator" id="pusherAllowDoorOpen"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">已经摘门</span>
+                            <span class="indicator" id="pusherDoorOpened"></span>
+                        </div>
+                    </div>
+                    <div class="data-group">
+                        <div class="data-row">
+                            <span class="label">平煤杆</span>
+                            <span class="value" id="pusherLevelRod">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">平煤电流</span>
+                            <span class="value" id="pusherLevelCurrent">--</span>
+                            <span class="unit">A</span>
+                        </div>
+                    </div>
+                    <div class="data-group">
+                        <div class="data-row">
+                            <span class="label">推焦电流</span>
+                            <span class="value highlight" id="pusherPushCurrent">--</span>
+                            <span class="unit">A</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">推焦连锁</span>
+                            <span class="indicator" id="pusherPushInterlock"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">摘门连锁</span>
+                            <span class="indicator" id="pusherDoorInterlock"></span>
+                        </div>
+                    </div>
+                    <div class="data-group warnings">
+                        <div class="data-row warning">
+                            <span class="label">防撞警告</span>
+                            <span class="indicator" id="pusherCollisionWarn"></span>
+                        </div>
+                        <div class="data-row error">
+                            <span class="label">防撞急停</span>
+                            <span class="indicator" id="pusherCollisionStop"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 拦焦车数据面板 -->
+            <div class="data-panel" id="guidePanel">
+                <div class="panel-header">
+                    <h2>拦焦车</h2>
+                    <span class="vehicle-code">L1</span>
+                </div>
+                <div class="panel-body">
+                    <div class="data-group">
+                        <div class="data-row">
+                            <span class="label">焦槽</span>
+                            <span class="value" id="guideCokeChute">--</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">位置</span>
+                            <span class="value" id="guidePosition">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">电流</span>
+                            <span class="value" id="guideCurrent">--</span>
+                            <span class="unit">A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 熄焦车数据面板 -->
+            <div class="data-panel" id="quenchingPanel">
+                <div class="panel-header">
+                    <h2>熄焦车</h2>
+                    <span class="vehicle-code">X1</span>
+                </div>
+                <div class="panel-body">
+                    <div class="data-group">
+                        <div class="data-row">
+                            <span class="label">车头</span>
+                            <span class="value" id="quenchingHead">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">车尾</span>
+                            <span class="value" id="quenchingTail">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">接焦走行</span>
+                            <span class="value" id="quenchingReceive">--</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">接焦箱门关</span>
+                            <span class="indicator" id="quenchingBoxClosed"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">中址</span>
+                            <span class="value" id="quenchingMidAddr">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 装煤车数据面板 -->
+            <div class="data-panel" id="coalPanel">
+                <div class="panel-header">
+                    <h2>装煤车</h2>
+                    <span class="vehicle-code">M1</span>
+                </div>
+                <div class="panel-body">
+                    <div class="data-group">
+                        <div class="data-row">
+                            <span class="label">位置</span>
+                            <span class="value" id="coalPosition">--</span>
+                            <span class="unit">mm</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">受煤</span>
+                            <span class="indicator" id="coalReceiving"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">允许装煤</span>
+                            <span class="indicator" id="coalAllowCharge"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">允许受煤</span>
+                            <span class="indicator" id="coalAllowReceive"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 通讯状态面板 -->
+            <div class="data-panel comm-panel">
+                <div class="panel-header">
+                    <h2>通讯状态</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="comm-stat">
+                        <div class="stat-item">
+                            <span class="label">通讯方式</span>
+                            <span class="value">TCP</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">通讯状态</span>
+                            <span class="value status-ok" id="commStatus">正常</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">丢包率</span>
+                            <span class="value" id="packetLoss">15%</span>
+                        </div>
+                    </div>
+                    <div class="fault-summary">
+                        <h3>故障报警统计</h3>
+                        <div class="fault-stats">
+                            <div class="fault-item critical">
+                                <span class="count" id="criticalCount">0</span>
+                                <span class="label">严重</span>
+                            </div>
+                            <div class="fault-item urgent">
+                                <span class="count" id="urgentCount">0</span>
+                                <span class="label">紧急</span>
+                            </div>
+                            <div class="fault-item warning">
+                                <span class="count" id="warningCount">0</span>
+                                <span class="label">一般</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

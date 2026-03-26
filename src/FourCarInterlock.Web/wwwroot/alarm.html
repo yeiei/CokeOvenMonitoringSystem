@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故障报警 - 焦炉车辆作业管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/alarm.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="system-title">焦炉车辆作业管理系统</h1>
+            </div>
+            <div class="header-center">
+                <nav class="nav-tabs">
+                    <a href="index.html" class="nav-tab">主界面</a>
+                    <a href="status.html" class="nav-tab">焦车状态</a>
+                    <a href="data.html" class="nav-tab">实时数据</a>
+                    <a href="alarm.html" class="nav-tab active">故障报警</a>
+                    <a href="plan.html" class="nav-tab">推焦计划</a>
+                    <a href="record.html" class="nav-tab">推焦计划</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="time-display" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content alarm-page">
+            <!-- 故障统计卡片 -->
+            <div class="stats-row">
+                <div class="stat-card critical">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <span class="stat-count" id="criticalFaults">0</span>
+                        <span class="stat-label">机车紧急故障</span>
+                    </div>
+                </div>
+                <div class="stat-card error">
+                    <div class="stat-icon">🔴</div>
+                    <div class="stat-info">
+                        <span class="stat-count" id="totalFaults">0</span>
+                        <span class="stat-label">机车所有故障</span>
+                    </div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-icon">🚧</div>
+                    <div class="stat-info">
+                        <span class="stat-count" id="obstacles">0</span>
+                        <span class="stat-label">障碍物</span>
+                    </div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon">🔧</div>
+                    <div class="stat-info">
+                        <span class="stat-count" id="externalFaults">0</span>
+                        <span class="stat-label">三方系统故障</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 故障列表 -->
+            <div class="fault-section">
+                <div class="section-header">
+                    <h2>机车故障列表</h2>
+                    <div class="filter-controls">
+                        <select id="vehicleFilter">
+                            <option value="">全部机车</option>
+                            <option value="T1">推焦车</option>
+                            <option value="L1">拦焦车</option>
+                            <option value="X1">熄焦车</option>
+                            <option value="M1">装煤车</option>
+                        </select>
+                        <select id="levelFilter">
+                            <option value="">全部等级</option>
+                            <option value="critical">严重</option>
+                            <option value="error">错误</option>
+                            <option value="warning">警告</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="refreshFaults()">刷新</button>
+                    </div>
+                </div>
+                
+                <div class="fault-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>机车</th>
+                                <th>机构</th>
+                                <th>条目</th>
+                                <th>等级</th>
+                                <th>代码</th>
+                                <th>说明</th>
+                                <th>开始时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faultTableBody">
+                            <tr>
+                                <td>T1</td>
+                                <td>摘门机构</td>
+                                <td>液压</td>
+                                <td><span class="level-badge critical">严重</span></td>
+                                <td class="mono">68DC65</td>
+                                <td>1#电机变频器过载</td>
+                                <td>10/10 12:12</td>
+                                <td><button class="btn btn-small" onclick="acknowledgeFault(this)">确认</button></td>
+                            </tr>
+                            <tr>
+                                <td>L1</td>
+                                <td>走行机构</td>
+                                <td>变频器</td>
+                                <td><span class="level-badge warning">警告</span></td>
+                                <td class="mono">A001</td>
+                                <td>变频器通讯异常</td>
+                                <td>10/10 11:30</td>
+                                <td><button class="btn btn-small" onclick="acknowledgeFault(this)">确认</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 障碍物列表 -->
+            <div class="fault-section">
+                <div class="section-header">
+                    <h2>障碍物检测</h2>
+                </div>
+                
+                <div class="obstacle-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>障碍物类型</th>
+                                <th>障碍物坐标</th>
+                                <th>机车坐标</th>
+                                <th>机车位置</th>
+                                <th>距离</th>
+                            </tr>
+                        </thead>
+                        <tbody id="obstacleTableBody">
+                            <tr>
+                                <td>人员</td>
+                                <td>52000 mm</td>
+                                <td>48500 mm</td>
+                                <td>炉区1</td>
+                                <td class="warning">3500 mm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 外围系统故障 -->
+            <div class="fault-section">
+                <div class="section-header">
+                    <h2>外围系统故障</h2>
+                </div>
+                
+                <div class="external-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>设备</th>
+                                <th>故障类型</th>
+                                <th>故障等级</th>
+                                <th>时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="externalTableBody">
+                            <tr>
+                                <td>除尘系统</td>
+                                <td>风机停机</td>
+                                <td><span class="level-badge error">错误</span></td>
+                                <td>10/10 10:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 更新时间
+        function updateTime() {
+            document.getElementById('currentTime').textContent = new Date().toLocaleTimeString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+        
+        // 确认故障
+        function acknowledgeFault(btn) {
+            const row = btn.closest('tr');
+            row.style.opacity = '0.5';
+            btn.disabled = true;
+            btn.textContent = '已确认';
+        }
+        
+        // 刷新故障
+        function refreshFaults() {
+            // 实际应从服务器获取数据
+            console.log('刷新故障数据');
+        }
+    </script>
+</body>
+</html>

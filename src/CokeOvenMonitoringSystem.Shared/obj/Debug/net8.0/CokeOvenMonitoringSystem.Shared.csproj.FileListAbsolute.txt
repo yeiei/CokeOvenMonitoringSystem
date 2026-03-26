@@ -1,0 +1,12 @@
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/bin/Debug/net8.0/CokeOvenMonitoringSystem.Shared.deps.json
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/bin/Debug/net8.0/CokeOvenMonitoringSystem.Shared.dll
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/bin/Debug/net8.0/CokeOvenMonitoringSystem.Shared.pdb
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/CokeOvenMonitoringSystem.Shared.csproj.AssemblyReference.cache
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/CokeOvenMonitoringSystem.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/CokeOvenMonitoringSystem.Shared.AssemblyInfoInputs.cache
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/CokeOvenMonitoringSystem.Shared.AssemblyInfo.cs
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/CokeOvenMonitoringSystem.Shared.csproj.CoreCompileInputs.cache
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/CokeOvenMonitoringSystem.Shared.dll
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/refint/CokeOvenMonitoringSystem.Shared.dll
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/CokeOvenMonitoringSystem.Shared.pdb
+/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/CokeOvenMonitoringSystem.Shared/obj/Debug/net8.0/ref/CokeOvenMonitoringSystem.Shared.dll

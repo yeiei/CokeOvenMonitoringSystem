@@ -1,0 +1,244 @@
+2026-03-08 21:46:21.349 +08:00 [INF] 四车联锁监控系统正在启动...
+2026-03-08 21:46:21.395 +08:00 [INF] 环境: Development
+2026-03-08 21:46:21.397 +08:00 [INF] 内容根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web
+2026-03-08 21:46:21.397 +08:00 [INF] Web 根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot
+2026-03-08 21:46:21.440 +08:00 [WRN] No XML encryptor configured. Key {3dcf7d71-7f4b-46ae-baee-ec9f1ab68adc} may be persisted to storage in unencrypted form.
+2026-03-08 21:46:21.457 +08:00 [INF] 联锁监控服务正在启动...
+2026-03-08 21:46:21.458 +08:00 [INF] 模拟连接到 PLC: 127.0.0.1
+2026-03-08 21:46:21.459 +08:00 [INF] 联锁监控服务启动成功
+2026-03-08 21:46:21.496 +08:00 [ERR] Hosting failed to start
+System.IO.FileNotFoundException: Could not find file '/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/certificate.pfx'.
+File name: '/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/certificate.pfx'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.File.ReadAllText(String path, Encoding encoding)
+   at System.Security.Cryptography.X509Certificates.X509Certificate2Collection.ImportFromPemFile(String certPemFilePath)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Certificates.CertificateConfigLoader.LoadCertificate(CertificateConfig certInfo, String endpointName)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.TlsConfigurationLoader.ApplyHttpsConfiguration(HttpsConnectionAdapterOptions httpsOptions, EndpointConfig endpoint, KestrelServerOptions serverOptions, CertificateConfig defaultCertificateConfig, ConfigurationReader configurationReader)
+   at Microsoft.AspNetCore.Server.Kestrel.KestrelConfigurationLoader.Reload()
+   at Microsoft.AspNetCore.Server.Kestrel.KestrelConfigurationLoader.LoadInternal()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-03-08 21:46:21.514 +08:00 [FTL] 应用程序启动失败
+System.IO.FileNotFoundException: Could not find file '/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/certificate.pfx'.
+File name: '/root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/certificate.pfx'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.File.ReadAllText(String path, Encoding encoding)
+   at System.Security.Cryptography.X509Certificates.X509Certificate2Collection.ImportFromPemFile(String certPemFilePath)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Certificates.CertificateConfigLoader.LoadCertificate(CertificateConfig certInfo, String endpointName)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.TlsConfigurationLoader.ApplyHttpsConfiguration(HttpsConnectionAdapterOptions httpsOptions, EndpointConfig endpoint, KestrelServerOptions serverOptions, CertificateConfig defaultCertificateConfig, ConfigurationReader configurationReader)
+   at Microsoft.AspNetCore.Server.Kestrel.KestrelConfigurationLoader.Reload()
+   at Microsoft.AspNetCore.Server.Kestrel.KestrelConfigurationLoader.LoadInternal()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/Program.cs:line 111
+2026-03-08 21:47:22.189 +08:00 [INF] 四车联锁监控系统正在启动...
+2026-03-08 21:47:22.243 +08:00 [INF] 环境: Development
+2026-03-08 21:47:22.245 +08:00 [INF] 内容根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web
+2026-03-08 21:47:22.246 +08:00 [INF] Web 根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot
+2026-03-08 21:47:22.299 +08:00 [INF] 联锁监控服务正在启动...
+2026-03-08 21:47:22.300 +08:00 [INF] 模拟连接到 PLC: 127.0.0.1
+2026-03-08 21:47:22.301 +08:00 [INF] 联锁监控服务启动成功
+2026-03-08 21:47:22.340 +08:00 [WRN] Overriding address(es) 'http://0.0.0.0:5000'. Binding to endpoints defined via IConfiguration and/or UseKestrel() instead.
+2026-03-08 21:47:22.802 +08:00 [WRN] 报警: 炉区 0 推焦过程中联锁失效 (级别: critical)
+2026-03-08 21:47:22.803 +08:00 [WRN] 报警: 炉区 1 推焦过程中联锁失效 (级别: critical)
+2026-03-08 21:47:22.804 +08:00 [WRN] 报警: 炉区 2 推焦过程中联锁失效 (级别: critical)
+2026-03-08 21:51:44.745 +08:00 [WRN] Failed to determine the https port for redirect.
+2026-03-08 21:51:44.841 +08:00 [ERR] An exception occurred while processing the authentication request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+2026-03-08 21:51:44.863 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 21:51:45.213 +08:00 [ERR] An exception occurred while processing the authentication request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+2026-03-08 21:51:45.214 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 21:51:52.598 +08:00 [ERR] An exception occurred while processing the authentication request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+2026-03-08 21:51:52.600 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 21:51:52.778 +08:00 [ERR] An exception occurred while processing the authentication request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+2026-03-08 21:51:52.781 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+Interop+NetSecurityNative+GssApiException: GSSAPI operation failed with error - No credentials were supplied, or the credentials were unavailable or inaccessible (Keytab FILE:/etc/krb5.keytab is nonexistent or empty).
+   at Microsoft.Win32.SafeHandles.SafeGssCredHandle.CreateAcceptor()
+   at System.Net.NegotiateAuthenticationPal.UnixNegotiateAuthenticationPal..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.NegotiateAuthenticationPal.Create(NegotiateAuthenticationServerOptions serverOptions)
+   at System.Net.Security.NegotiateAuthentication..ctor(NegotiateAuthenticationServerOptions serverOptions)
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateState..ctor()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateStateFactory.CreateInstance()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.Negotiate.NegotiateHandler.HandleRequestAsync()
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 21:54:40.016 +08:00 [INF] 联锁监控服务正在停止...
+2026-03-08 21:54:40.017 +08:00 [INF] 模拟断开 PLC 连接
+2026-03-08 21:54:40.017 +08:00 [INF] 联锁监控服务已停止
+2026-03-08 21:56:05.471 +08:00 [INF] 四车联锁监控系统正在启动...
+2026-03-08 21:56:05.529 +08:00 [INF] 环境: Development
+2026-03-08 21:56:05.532 +08:00 [INF] 内容根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web
+2026-03-08 21:56:05.533 +08:00 [INF] Web 根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot
+2026-03-08 21:56:05.552 +08:00 [INF] 联锁监控服务正在启动...
+2026-03-08 21:56:05.553 +08:00 [INF] 模拟连接到 PLC: 127.0.0.1
+2026-03-08 21:56:05.560 +08:00 [INF] 联锁监控服务启动成功
+2026-03-08 21:56:05.610 +08:00 [WRN] Overriding address(es) 'http://0.0.0.0:5000'. Binding to endpoints defined via IConfiguration and/or UseKestrel() instead.
+2026-03-08 21:56:43.596 +08:00 [WRN] Failed to determine the https port for redirect.
+2026-03-08 21:57:41.039 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: No authenticationScheme was specified, and there was no DefaultChallengeScheme found. The default schemes can be set using either AddAuthentication(string defaultScheme) or AddAuthentication(Action<AuthenticationOptions> configureOptions).
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.ChallengeAsync(HttpContext context, String scheme, AuthenticationProperties properties)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.<>c__DisplayClass0_0.<<HandleAsync>g__Handle|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 21:57:55.992 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: No authenticationScheme was specified, and there was no DefaultChallengeScheme found. The default schemes can be set using either AddAuthentication(string defaultScheme) or AddAuthentication(Action<AuthenticationOptions> configureOptions).
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.ChallengeAsync(HttpContext context, String scheme, AuthenticationProperties properties)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.<>c__DisplayClass0_0.<<HandleAsync>g__Handle|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 21:58:10.459 +08:00 [INF] 联锁监控服务正在停止...
+2026-03-08 21:58:10.464 +08:00 [INF] 模拟断开 PLC 连接
+2026-03-08 21:58:10.464 +08:00 [INF] 联锁监控服务已停止
+2026-03-08 22:01:17.565 +08:00 [INF] 四车联锁监控系统正在启动...
+2026-03-08 22:01:17.685 +08:00 [INF] 环境: Development
+2026-03-08 22:01:17.695 +08:00 [INF] 内容根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web
+2026-03-08 22:01:17.695 +08:00 [INF] Web 根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot
+2026-03-08 22:01:17.732 +08:00 [INF] 联锁监控服务正在启动...
+2026-03-08 22:01:17.735 +08:00 [INF] 模拟连接到 PLC: 127.0.0.1
+2026-03-08 22:01:17.740 +08:00 [INF] 联锁监控服务启动成功
+2026-03-08 22:01:17.751 +08:00 [WRN] 报警: 炉区 0 推焦过程中联锁失效 (级别: critical)
+2026-03-08 22:01:17.754 +08:00 [WRN] 报警: 炉区 1 推焦过程中联锁失效 (级别: critical)
+2026-03-08 22:01:17.756 +08:00 [WRN] 报警: 炉区 2 推焦过程中联锁失效 (级别: critical)
+2026-03-08 22:01:17.815 +08:00 [WRN] Overriding address(es) 'http://0.0.0.0:5000'. Binding to endpoints defined via IConfiguration and/or UseKestrel() instead.
+2026-03-08 22:01:49.096 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: No authenticationScheme was specified, and there was no DefaultChallengeScheme found. The default schemes can be set using either AddAuthentication(string defaultScheme) or AddAuthentication(Action<AuthenticationOptions> configureOptions).
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.ChallengeAsync(HttpContext context, String scheme, AuthenticationProperties properties)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.<>c__DisplayClass0_0.<<HandleAsync>g__Handle|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 22:02:02.373 +08:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: No authenticationScheme was specified, and there was no DefaultChallengeScheme found. The default schemes can be set using either AddAuthentication(string defaultScheme) or AddAuthentication(Action<AuthenticationOptions> configureOptions).
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.ChallengeAsync(HttpContext context, String scheme, AuthenticationProperties properties)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.<>c__DisplayClass0_0.<<HandleAsync>g__Handle|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-03-08 22:02:19.675 +08:00 [INF] 联锁监控服务正在停止...
+2026-03-08 22:02:19.678 +08:00 [INF] 模拟断开 PLC 连接
+2026-03-08 22:02:19.679 +08:00 [INF] 联锁监控服务已停止
+2026-03-08 22:03:39.046 +08:00 [INF] 四车联锁监控系统正在启动...
+2026-03-08 22:03:39.108 +08:00 [INF] 环境: Development
+2026-03-08 22:03:39.110 +08:00 [INF] 内容根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web
+2026-03-08 22:03:39.110 +08:00 [INF] Web 根目录: /root/.openclaw/workspace/CokeOvenMonitoringSystem/src/FourCarInterlock.Web/wwwroot
+2026-03-08 22:03:39.129 +08:00 [INF] 联锁监控服务正在启动...
+2026-03-08 22:03:39.130 +08:00 [INF] 模拟连接到 PLC: 127.0.0.1
+2026-03-08 22:03:39.134 +08:00 [INF] 联锁监控服务启动成功
+2026-03-08 22:03:39.138 +08:00 [WRN] 报警: 炉区 0 推焦过程中联锁失效 (级别: critical)
+2026-03-08 22:03:39.145 +08:00 [WRN] 报警: 炉区 1 推焦过程中联锁失效 (级别: critical)
+2026-03-08 22:03:39.145 +08:00 [WRN] 报警: 炉区 2 推焦过程中联锁失效 (级别: critical)
+2026-03-08 22:03:39.166 +08:00 [WRN] Overriding address(es) 'http://0.0.0.0:5000'. Binding to endpoints defined via IConfiguration and/or UseKestrel() instead.
+2026-03-08 22:04:25.111 +08:00 [WRN] Failed to determine the https port for redirect.
+2026-03-08 22:13:10.726 +08:00 [INF] 模拟向车辆 T1 发送命令: 0
+2026-03-08 22:13:10.729 +08:00 [WRN] 车辆 T1 紧急停止
+2026-03-08 22:13:10.730 +08:00 [INF] 模拟向车辆 L1 发送命令: 0
+2026-03-08 22:13:10.730 +08:00 [WRN] 车辆 L1 紧急停止
+2026-03-08 22:13:10.730 +08:00 [INF] 模拟向车辆 X1 发送命令: 0
+2026-03-08 22:13:10.730 +08:00 [WRN] 车辆 X1 紧急停止
+2026-03-08 22:13:10.730 +08:00 [INF] 模拟向车辆 M1 发送命令: 0
+2026-03-08 22:13:10.730 +08:00 [WRN] 车辆 M1 紧急停止
+2026-03-08 22:13:10.730 +08:00 [INF] 模拟向车辆 C1 发送命令: 0
+2026-03-08 22:13:10.731 +08:00 [WRN] 车辆 C1 紧急停止
+2026-03-08 22:13:10.731 +08:00 [FTL] 紧急停止已触发
+2026-03-08 22:13:10.732 +08:00 [FTL] 用户 null 触发了紧急停止
+2026-03-08 22:21:36.431 +08:00 [INF] 模拟向车辆 T1 发送命令: 0
+2026-03-08 22:21:36.432 +08:00 [WRN] 车辆 T1 紧急停止
+2026-03-08 22:21:36.432 +08:00 [INF] 模拟向车辆 L1 发送命令: 0
+2026-03-08 22:21:36.432 +08:00 [WRN] 车辆 L1 紧急停止
+2026-03-08 22:21:36.432 +08:00 [INF] 模拟向车辆 X1 发送命令: 0
+2026-03-08 22:21:36.432 +08:00 [WRN] 车辆 X1 紧急停止
+2026-03-08 22:21:36.432 +08:00 [INF] 模拟向车辆 M1 发送命令: 0
+2026-03-08 22:21:36.432 +08:00 [WRN] 车辆 M1 紧急停止
+2026-03-08 22:21:36.432 +08:00 [INF] 模拟向车辆 C1 发送命令: 0
+2026-03-08 22:21:36.432 +08:00 [WRN] 车辆 C1 紧急停止
+2026-03-08 22:21:36.432 +08:00 [FTL] 紧急停止已触发
+2026-03-08 22:21:36.432 +08:00 [FTL] 用户 null 触发了紧急停止

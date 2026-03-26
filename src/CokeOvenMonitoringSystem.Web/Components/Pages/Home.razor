@@ -1,0 +1,507 @@
+@page "/"
+@using CokeOvenMonitoringSystem.Shared.Models
+@using System.Globalization
+
+<PageTitle>监控大屏 - 焦炉车辆监控系统</PageTitle>
+
+<div class="monitoring-dashboard">
+    <h1 class="dashboard-title">🔥 焦炉车辆定位联锁监控系统</h1>
+
+    <div class="dashboard-grid">
+        <!-- 车辆状态卡片 -->
+        <div class="vehicle-status-section">
+            <h2 class="section-title">车辆状态监控</h2>
+            <div class="vehicle-cards">
+                @foreach (var vehicle in Vehicles)
+                {
+                    <div class="vehicle-card @GetStatusClass(vehicle.Status)">
+                        <div class="vehicle-header">
+                            <span class="vehicle-code">@vehicle.Code</span>
+                            <span class="vehicle-name">@vehicle.Name</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="status-info">
+                                <span class="status-label">状态:</span>
+                                <span class="status-value">@GetStatusText(vehicle.Status)</span>
+                            </div>
+                            @if (Positions.ContainsKey(vehicle.Code))
+                            {
+                                var pos = Positions[vehicle.Code];
+                                <div class="position-info">
+                                    <div class="position-item">
+                                        <span class="position-label">炉号:</span>
+                                        <span class="position-value">@pos.DisplayOvenNumber</span>
+                                    </div>
+                                    <div class="position-item">
+                                        <span class="position-label">位置:</span>
+                                        <span class="position-value">@pos.Address.ToString("F0", CultureInfo.InvariantCulture) mm</span>
+                                    </div>
+                                    <div class="position-item">
+                                        <span class="position-label">速度:</span>
+                                        <span class="position-value">@pos.Speed.ToString("F1", CultureInfo.InvariantCulture) mm/s</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- 焦炉布局图 -->
+        <div class="oven-layout-section">
+            <h2 class="section-title">焦炉布局</h2>
+            <div class="oven-layout">
+                <div class="oven-header">
+                    <span>炉区 1</span>
+                </div>
+                <div class="oven-racks">
+                    @for (int i = 1; i <= 50; i++)
+                    {
+                        <div class="oven-cell @GetOvenStatusClass(i)">
+                            <span class="oven-number">@i</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 实时数据图表 -->
+        <div class="realtime-data-section">
+            <h2 class="section-title">实时数据</h2>
+            <div class="realtime-charts">
+                <div class="chart-card">
+                    <h3>推焦电流趋势</h3>
+                    <div class="chart-placeholder">
+                        <span>图表区域</span>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>装煤电流趋势</h3>
+                    <div class="chart-placeholder">
+                        <span>图表区域</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 报警信息 -->
+        <div class="alarm-section">
+            <h2 class="section-title">报警信息</h2>
+            <div class="alarm-list">
+                @if (Alarms.Any())
+                {
+                    @foreach (var alarm in Alarms)
+                    {
+                        <div class="alarm-item @alarm.Level.ToLower()">
+                            <span class="alarm-time">@alarm.Time.ToString("HH:mm:ss", CultureInfo.InvariantCulture)</span>
+                            <span class="alarm-message">@alarm.Message</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="no-alarm">
+                        <span>暂无报警信息</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Vehicle> Vehicles = new();
+    private Dictionary<string, VehiclePosition> Positions = new();
+    private List<AlarmInfo> Alarms = new();
+
+    protected override void OnInitialized()
+    {
+        // 初始化示例数据
+        InitializeSampleData();
+        
+        // 模拟实时数据更新
+        var timer = new System.Threading.Timer(UpdateData, null, 1000, 2000);
+    }
+
+    private void InitializeSampleData()
+    {
+        // 初始化车辆数据
+        Vehicles = new List<Vehicle>
+        {
+            new() { Id = 1, Code = "T1", Name = "推焦车1号", Type = VehicleType.PusherCar, Status = VehicleStatus.Running, IsActive = true },
+            new() { Id = 2, Code = "L1", Name = "拦焦车1号", Type = VehicleType.CokeGuideCar, Status = VehicleStatus.Running, IsActive = true },
+            new() { Id = 3, Code = "X1", Name = "熄焦车1号", Type = VehicleType.QuenchingCar, Status = VehicleStatus.Running, IsActive = true },
+            new() { Id = 4, Code = "M1", Name = "装煤车1号", Type = VehicleType.CoalChargingCar, Status = VehicleStatus.Online, IsActive = true },
+            new() { Id = 5, Code = "C1", Name = "除尘车1号", Type = VehicleType.DustCollectingCar, Status = VehicleStatus.Online, IsActive = true }
+        };
+
+        // 初始化位置数据
+        var random = new Random();
+        foreach (var vehicle in Vehicles)
+        {
+            Positions[vehicle.Code] = new VehiclePosition
+            {
+                VehicleId = vehicle.Id,
+                VehicleCode = vehicle.Code,
+                VehicleName = vehicle.Name,
+                AreaNumber = 1,
+                OvenNumber = random.Next(1, 51),
+                DisplayOvenNumber = random.Next(1, 51).ToString(),
+                Address = random.Next(10000, 100000),
+                TargetAddress = random.Next(10000, 100000),
+                Direction = (VehicleDirection)random.Next(1, 4),
+                Speed = random.NextDouble() * 50,
+                IsInPosition = random.NextDouble() > 0.5,
+                IsManualMode = false,
+                IsAutoMode = true,
+                UpdateTime = DateTime.Now
+            };
+        }
+
+        // 初始化报警数据
+        Alarms = new List<AlarmInfo>();
+    }
+
+    private void UpdateData(object? state)
+    {
+        // 模拟数据更新
+        var random = new Random();
+        foreach (var vehicle in Vehicles)
+        {
+            if (Positions.ContainsKey(vehicle.Code))
+            {
+                var pos = Positions[vehicle.Code];
+                pos.Address += random.Next(-100, 100);
+                pos.Speed = Math.Max(0, pos.Speed + random.NextDouble() * 10 - 5);
+                pos.UpdateTime = DateTime.Now;
+            }
+        }
+
+        // 随机添加报警
+        if (random.NextDouble() < 0.1)
+        {
+            var levels = new[] { "Info", "Warning", "Error" };
+            var level = levels[random.Next(0, 3)];
+            Alarms.Insert(0, new AlarmInfo
+            {
+                Time = DateTime.Now,
+                Level = level,
+                Message = $"模拟{level}报警信息"
+            });
+
+            // 只保留最近20条报警
+            if (Alarms.Count > 20)
+            {
+                Alarms.RemoveAt(Alarms.Count - 1);
+            }
+        }
+
+        InvokeAsync(StateHasChanged);
+    }
+
+    private string GetStatusClass(VehicleStatus status) => status switch
+    {
+        VehicleStatus.Offline => "status-offline",
+        VehicleStatus.Online => "status-online",
+        VehicleStatus.Running => "status-running",
+        VehicleStatus.Stopped => "status-stopped",
+        VehicleStatus.Fault => "status-fault",
+        VehicleStatus.Maintenance => "status-maintenance",
+        _ => "status-offline"
+    };
+
+    private string GetStatusText(VehicleStatus status) => status switch
+    {
+        VehicleStatus.Offline => "离线",
+        VehicleStatus.Online => "在线",
+        VehicleStatus.Running => "运行中",
+        VehicleStatus.Stopped => "停止",
+        VehicleStatus.Fault => "故障",
+        VehicleStatus.Maintenance => "维护中",
+        _ => "未知"
+    };
+
+    private string GetOvenStatusClass(int ovenNumber)
+    {
+        var random = new Random(ovenNumber);
+        return random.NextDouble() > 0.8 ? "oven-active" : "oven-normal";
+    }
+
+    public class AlarmInfo
+    {
+        public DateTime Time { get; set; }
+        public string Level { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+    }
+}
+
+<style>
+    .monitoring-dashboard {
+        padding: 1rem;
+        background-color: #0f172a;
+        min-height: calc(100vh - 12rem);
+    }
+
+    .dashboard-title {
+        text-align: center;
+        color: #ff6b35;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .section-title {
+        color: #60a5fa;
+        border-bottom: 2px solid #3b82f6;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+    }
+
+    .vehicle-status-section,
+    .oven-layout-section,
+    .realtime-data-section,
+    .alarm-section {
+        background-color: #1e293b;
+        border-radius: 8px;
+        padding: 1.5rem;
+        border: 1px solid #334155;
+    }
+
+    .vehicle-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .vehicle-card {
+        background-color: #334155;
+        border-radius: 8px;
+        padding: 1rem;
+        border-left: 4px solid #64748b;
+        transition: transform 0.2s;
+    }
+
+    .vehicle-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .vehicle-card.status-online {
+        border-left-color: #22c55e;
+    }
+
+    .vehicle-card.status-running {
+        border-left-color: #3b82f6;
+        animation: running-pulse 2s infinite;
+    }
+
+    .vehicle-card.status-fault {
+        border-left-color: #ef4444;
+    }
+
+    .vehicle-card.status-maintenance {
+        border-left-color: #f59e0b;
+    }
+
+    .vehicle-card.status-offline {
+        border-left-color: #64748b;
+        opacity: 0.6;
+    }
+
+    .vehicle-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.8rem;
+    }
+
+    .vehicle-code {
+        color: #ff6b35;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .vehicle-name {
+        color: #94a3b8;
+        font-size: 0.9rem;
+    }
+
+    .status-info {
+        margin-bottom: 0.5rem;
+    }
+
+    .status-label {
+        color: #64748b;
+    }
+
+    .status-value {
+        color: #22c55e;
+        font-weight: bold;
+    }
+
+    .vehicle-card.status-running .status-value {
+        color: #3b82f6;
+    }
+
+    .vehicle-card.status-fault .status-value {
+        color: #ef4444;
+    }
+
+    .position-info {
+        border-top: 1px solid #475569;
+        padding-top: 0.5rem;
+    }
+
+    .position-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .position-label {
+        color: #64748b;
+    }
+
+    .position-value {
+        color: #f1f5f9;
+        font-family: monospace;
+    }
+
+    .oven-layout {
+        background-color: #0f172a;
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .oven-header {
+        text-align: center;
+        color: #ff6b35;
+        margin-bottom: 1rem;
+        font-weight: bold;
+    }
+
+    .oven-racks {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 0.5rem;
+    }
+
+    .oven-cell {
+        aspect-ratio: 1;
+        background-color: #334155;
+        border: 1px solid #475569;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        color: #94a3b8;
+    }
+
+    .oven-cell.oven-active {
+        background-color: #1e3a5f;
+        border-color: #3b82f6;
+        color: #60a5fa;
+    }
+
+    .oven-number {
+        font-weight: bold;
+    }
+
+    .realtime-charts {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .chart-card {
+        background-color: #0f172a;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    .chart-card h3 {
+        color: #94a3b8;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .chart-placeholder {
+        height: 150px;
+        background-color: #1e293b;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        border: 2px dashed #475569;
+    }
+
+    .alarm-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .alarm-item {
+        background-color: #334155;
+        border-radius: 4px;
+        padding: 0.8rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        gap: 1rem;
+        border-left: 3px solid #64748b;
+    }
+
+    .alarm-item.info {
+        border-left-color: #3b82f6;
+        background-color: #1e3a5f;
+    }
+
+    .alarm-item.warning {
+        border-left-color: #f59e0b;
+        background-color: #451a03;
+    }
+
+    .alarm-item.error {
+        border-left-color: #ef4444;
+        background-color: #450a0a;
+    }
+
+    .alarm-time {
+        color: #64748b;
+        font-family: monospace;
+        white-space: nowrap;
+    }
+
+    .alarm-message {
+        color: #f1f5f9;
+        flex: 1;
+    }
+
+    .no-alarm {
+        text-align: center;
+        color: #64748b;
+        padding: 2rem;
+    }
+
+    @keyframes running-pulse {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+        }
+        50% {
+            box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

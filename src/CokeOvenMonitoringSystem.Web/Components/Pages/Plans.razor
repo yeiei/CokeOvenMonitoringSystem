@@ -1,0 +1,771 @@
+@page "/plans"
+@using CokeOvenMonitoringSystem.Shared.Models
+@using System.Globalization
+
+<PageTitle>计划管理 - 焦炉车辆监控系统</PageTitle>
+
+<div class="plans-page">
+    <div class="page-header">
+        <h1>📅 推焦计划管理</h1>
+        <div class="page-actions">
+            <button class="btn btn-success" @onclick="ShowCreatePlan">
+                <span class="bi bi-plus-lg"></span> 新建计划
+            </button>
+            <button class="btn btn-primary" @onclick="GeneratePlan">
+                <span class="bi bi-magic"></span> 自动生成
+            </button>
+            <button class="btn btn-info" @onclick="RefreshData">
+                <span class="bi bi-arrow-clockwise"></span> 刷新
+            </button>
+        </div>
+    </div>
+
+    <div class="plans-content">
+        <!-- 筛选区域 -->
+        <div class="filter-section">
+            <div class="filter-group">
+                <label class="filter-label">日期:</label>
+                <input type="date" class="filter-input" @bind="FilterDate" />
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">炉区:</label>
+                <select class="filter-input" @bind="FilterArea">
+                    <option value="">全部</option>
+                    <option value="1">炉区1</option>
+                    <option value="2">炉区2</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">状态:</label>
+                <select class="filter-input" @bind="FilterStatus">
+                    <option value="">全部</option>
+                    <option value="Planned">已计划</option>
+                    <option value="InProgress">进行中</option>
+                    <option value="Completed">已完成</option>
+                    <option value="Delayed">已延迟</option>
+                    <option value="Cancelled">已取消</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 计划列表 -->
+        <div class="plans-list-section">
+            <div class="section-header">
+                <h2 class="section-title">推焦计划列表</h2>
+                <span class="plan-count">共 @FilteredPlans.Count 条计划</span>
+            </div>
+            <div class="plans-table-container">
+                <table class="plans-table">
+                    <thead>
+                        <tr>
+                            <th>计划序号</th>
+                            <th>炉区</th>
+                            <th>炉号</th>
+                            <th>班组</th>
+                            <th>计划推焦时间</th>
+                            <th>结焦时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var plan in FilteredPlans)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="plan-number">@plan.PlanNumber</span>
+                                </td>
+                                <td>炉区 @plan.AreaId</td>
+                                <td>
+                                    <span class="oven-number">@plan.OvenNumber</span>
+                                </td>
+                                <td>@plan.Team</td>
+                                <td>
+                                    <span class="time-value">
+                                        @plan.PlanPushingTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+                                    </span>
+                                </td>
+                                <td>@plan.PlanCokingTime</td>
+                                <td>
+                                    <span class="status-badge @GetStatusBadgeClass(plan.Status)">
+                                        @GetStatusText(plan.Status)
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-info" @onclick="() => ViewPlanDetail(plan)">
+                                            详情
+                                        </button>
+                                        @if (plan.Status == PlanStatus.Planned)
+                                        {
+                                            <button class="btn btn-sm btn-warning" @onclick="() => EditPlan(plan)">
+                                                编辑
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" @onclick="() => CancelPlan(plan)">
+                                                取消
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 计划甘特图预览 -->
+        <div class="gantt-section">
+            <h2 class="section-title">今日计划甘特图</h2>
+            <div class="gantt-container">
+                <div class="gantt-placeholder">
+                    <span>甘特图区域</span>
+                    <p class="placeholder-hint">显示今日推焦计划时间安排</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 计划详情/编辑弹窗 -->
+    @if (ShowPlanModal)
+    {
+        <div class="modal-overlay" @onclick="ClosePlanModal">
+            <div class="modal-content" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>@(SelectedPlan == null ? "新建计划" : (IsEditMode ? "编辑计划" : "计划详情"))</h3>
+                    <button class="btn btn-close" @onclick="ClosePlanModal">×</button>
+                </div>
+                <div class="modal-body">
+                    @if (SelectedPlan != null)
+                    {
+                        <div class="plan-form">
+                            <div class="form-group">
+                                <label class="form-label">计划序号:</label>
+                                <input type="number" class="form-input" @bind="SelectedPlan.PlanNumber" disabled="@(!IsEditMode)" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">炉区:</label>
+                                <select class="form-input" @bind="SelectedPlan.AreaId" disabled="@(!IsEditMode)">
+                                    <option value="1">炉区1</option>
+                                    <option value="2">炉区2</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">炉号:</label>
+                                <input type="number" class="form-input" @bind="SelectedPlan.OvenNumber" disabled="@(!IsEditMode)" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">班组:</label>
+                                <select class="form-input" @bind="SelectedPlan.Team" disabled="@(!IsEditMode)">
+                                    <option value="甲班">甲班</option>
+                                    <option value="乙班">乙班</option>
+                                    <option value="丙班">丙班</option>
+                                    <option value="丁班">丁班</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">计划推焦时间:</label>
+                                <input type="datetime-local" class="form-input" 
+                                       @bind="SelectedPlan.PlanPushingTime" 
+                                       disabled="@(!IsEditMode)" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">结焦时间:</label>
+                                <input type="text" class="form-input" @bind="SelectedPlan.PlanCokingTime" disabled="@(!IsEditMode)" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">状态:</label>
+                                <select class="form-input" @bind="SelectedPlan.Status" disabled="@(!IsEditMode)">
+                                    <option value="Planned">已计划</option>
+                                    <option value="InProgress">进行中</option>
+                                    <option value="Completed">已完成</option>
+                                    <option value="Delayed">已延迟</option>
+                                    <option value="Cancelled">已取消</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">备注:</label>
+                                <textarea class="form-input form-textarea" @bind="SelectedPlan.Remark" disabled="@(!IsEditMode)"></textarea>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    @if (IsEditMode)
+                    {
+                        <button class="btn btn-secondary" @onclick="ClosePlanModal">取消</button>
+                        <button class="btn btn-primary" @onclick="SavePlan">保存</button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-primary" @onclick="ClosePlanModal">关闭</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private List<PushingPlan> Plans = new();
+    private List<PushingPlan> FilteredPlans => Plans.Where(p => 
+        (string.IsNullOrEmpty(FilterDate) || p.PlanPushingTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) == FilterDate) &&
+        (string.IsNullOrEmpty(FilterArea) || p.AreaId.ToString() == FilterArea) &&
+        (string.IsNullOrEmpty(FilterStatus) || p.Status.ToString() == FilterStatus)
+    ).ToList();
+
+    private string FilterDate = "";
+    private string FilterArea = "";
+    private string FilterStatus = "";
+    private PushingPlan? SelectedPlan;
+    private bool ShowPlanModal = false;
+    private bool IsEditMode = false;
+
+    protected override void OnInitialized()
+    {
+        InitializeSampleData();
+        FilterDate = DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    }
+
+    private void InitializeSampleData()
+    {
+        var today = DateTime.Now.Date;
+        var random = new Random();
+
+        Plans = new List<PushingPlan>();
+        for (int i = 1; i <= 50; i++)
+        {
+            var hour = 6 + (i / 5);
+            var minute = (i % 5) * 12;
+            var planTime = today.AddHours(hour).AddMinutes(minute);
+
+            var status = PlanStatus.Planned;
+            if (planTime < DateTime.Now.AddHours(-1))
+                status = PlanStatus.Completed;
+            else if (planTime < DateTime.Now)
+                status = PlanStatus.InProgress;
+            else if (random.NextDouble() < 0.1)
+                status = PlanStatus.Delayed;
+
+            Plans.Add(new PushingPlan
+            {
+                Id = i,
+                PlanNumber = i,
+                AreaId = (i % 2 == 0) ? 2 : 1,
+                OvenId = i,
+                OvenNumber = i,
+                Team = GetTeamByHour(hour),
+                PlanPushingTime = planTime,
+                PlanCokingTime = "18小时",
+                Status = status,
+                Remark = status == PlanStatus.Delayed ? "设备维护延迟" : ""
+            });
+        }
+    }
+
+    private string GetTeamByHour(int hour)
+    {
+        if (hour >= 0 && hour < 6) return "丁班";
+        if (hour >= 6 && hour < 12) return "甲班";
+        if (hour >= 12 && hour < 18) return "乙班";
+        return "丙班";
+    }
+
+    private void RefreshData()
+    {
+        InitializeSampleData();
+    }
+
+    private void ShowCreatePlan()
+    {
+        var maxPlanNumber = Plans.Any() ? Plans.Max(p => p.PlanNumber) : 0;
+        SelectedPlan = new PushingPlan
+        {
+            Id = 0,
+            PlanNumber = maxPlanNumber + 1,
+            AreaId = 1,
+            OvenNumber = 1,
+            Team = "甲班",
+            PlanPushingTime = DateTime.Now.AddHours(1),
+            PlanCokingTime = "18小时",
+            Status = PlanStatus.Planned
+        };
+        IsEditMode = true;
+        ShowPlanModal = true;
+    }
+
+    private void ViewPlanDetail(PushingPlan plan)
+    {
+        SelectedPlan = new PushingPlan
+        {
+            Id = plan.Id,
+            PlanNumber = plan.PlanNumber,
+            AreaId = plan.AreaId,
+            OvenId = plan.OvenId,
+            OvenNumber = plan.OvenNumber,
+            Team = plan.Team,
+            PlanPushingTime = plan.PlanPushingTime,
+            PlanCokingTime = plan.PlanCokingTime,
+            Status = plan.Status,
+            Remark = plan.Remark
+        };
+        IsEditMode = false;
+        ShowPlanModal = true;
+    }
+
+    private void EditPlan(PushingPlan plan)
+    {
+        SelectedPlan = new PushingPlan
+        {
+            Id = plan.Id,
+            PlanNumber = plan.PlanNumber,
+            AreaId = plan.AreaId,
+            OvenId = plan.OvenId,
+            OvenNumber = plan.OvenNumber,
+            Team = plan.Team,
+            PlanPushingTime = plan.PlanPushingTime,
+            PlanCokingTime = plan.PlanCokingTime,
+            Status = plan.Status,
+            Remark = plan.Remark
+        };
+        IsEditMode = true;
+        ShowPlanModal = true;
+    }
+
+    private void CancelPlan(PushingPlan plan)
+    {
+        if (plan.Status == PlanStatus.Planned)
+        {
+            plan.Status = PlanStatus.Cancelled;
+        }
+    }
+
+    private void SavePlan()
+    {
+        if (SelectedPlan != null)
+        {
+            if (SelectedPlan.Id == 0)
+            {
+                SelectedPlan.Id = Plans.Any() ? Plans.Max(p => p.Id) + 1 : 1;
+                SelectedPlan.CreatedAt = DateTime.Now;
+                Plans.Add(SelectedPlan);
+            }
+            else
+            {
+                var existingPlan = Plans.FirstOrDefault(p => p.Id == SelectedPlan.Id);
+                if (existingPlan != null)
+                {
+                    existingPlan.PlanNumber = SelectedPlan.PlanNumber;
+                    existingPlan.AreaId = SelectedPlan.AreaId;
+                    existingPlan.OvenNumber = SelectedPlan.OvenNumber;
+                    existingPlan.Team = SelectedPlan.Team;
+                    existingPlan.PlanPushingTime = SelectedPlan.PlanPushingTime;
+                    existingPlan.PlanCokingTime = SelectedPlan.PlanCokingTime;
+                    existingPlan.Status = SelectedPlan.Status;
+                    existingPlan.Remark = SelectedPlan.Remark;
+                    existingPlan.UpdatedAt = DateTime.Now;
+                }
+            }
+        }
+        ClosePlanModal();
+    }
+
+    private void GeneratePlan()
+    {
+        // 模拟自动生成计划
+        InitializeSampleData();
+    }
+
+    private void ClosePlanModal()
+    {
+        ShowPlanModal = false;
+        SelectedPlan = null;
+        IsEditMode = false;
+    }
+
+    private string GetStatusText(PlanStatus status) => status switch
+    {
+        PlanStatus.Planned => "已计划",
+        PlanStatus.InProgress => "进行中",
+        PlanStatus.Completed => "已完成",
+        PlanStatus.Delayed => "已延迟",
+        PlanStatus.Cancelled => "已取消",
+        _ => "未知"
+    };
+
+    private string GetStatusBadgeClass(PlanStatus status) => status switch
+    {
+        PlanStatus.Planned => "status-planned",
+        PlanStatus.InProgress => "status-inprogress",
+        PlanStatus.Completed => "status-completed",
+        PlanStatus.Delayed => "status-delayed",
+        PlanStatus.Cancelled => "status-cancelled",
+        _ => "status-planned"
+    };
+}
+
+<style>
+    .plans-page {
+        padding: 1.5rem;
+        background-color: #f8fafc;
+        min-height: calc(100vh - 12rem);
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-header h1 {
+        color: #1e293b;
+        margin: 0;
+    }
+
+    .page-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .plans-content {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .filter-section {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .filter-label {
+        color: #475569;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .filter-input {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        min-width: 150px;
+    }
+
+    .filter-input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .plans-list-section,
+    .gantt-section {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .section-title {
+        color: #334155;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.75rem;
+        margin-bottom: 0;
+        font-size: 1.25rem;
+    }
+
+    .plan-count {
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .plans-table-container {
+        overflow-x: auto;
+    }
+
+    .plans-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .plans-table th {
+        background-color: #f1f5f9;
+        color: #475569;
+        padding: 0.75rem;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .plans-table td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .plans-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .plan-number,
+    .oven-number {
+        font-weight: bold;
+        color: #3b82f6;
+    }
+
+    .time-value {
+        font-family: monospace;
+        color: #0f172a;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .status-badge.status-planned {
+        background-color: #e0e7ff;
+        color: #4338ca;
+    }
+
+    .status-badge.status-inprogress {
+        background-color: #dbeafe;
+        color: #1e40af;
+    }
+
+    .status-badge.status-completed {
+        background-color: #dcfce7;
+        color: #166534;
+    }
+
+    .status-badge.status-delayed {
+        background-color: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-badge.status-cancelled {
+        background-color: #f1f5f9;
+        color: #64748b;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+    .btn-primary {
+        background-color: #3b82f6;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #2563eb;
+    }
+
+    .btn-success {
+        background-color: #22c55e;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background-color: #16a34a;
+    }
+
+    .btn-info {
+        background-color: #06b6d4;
+        color: white;
+    }
+
+    .btn-info:hover {
+        background-color: #0891b2;
+    }
+
+    .btn-warning {
+        background-color: #f59e0b;
+        color: white;
+    }
+
+    .btn-warning:hover {
+        background-color: #d97706;
+    }
+
+    .btn-danger {
+        background-color: #ef4444;
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background-color: #dc2626;
+    }
+
+    .btn-secondary {
+        background-color: #64748b;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #475569;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #64748b;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .btn-close:hover {
+        color: #0f172a;
+    }
+
+    .gantt-container {
+        min-height: 300px;
+    }
+
+    .gantt-placeholder {
+        background-color: #f8fafc;
+        border: 2px dashed #cbd5e1;
+        border-radius: 8px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+    }
+
+    .placeholder-hint {
+        margin: 0.5rem 0 0 0;
+        font-size: 0.9rem;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        color: #1e293b;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+    }
+
+    .plan-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-label {
+        color: #475569;
+        font-weight: 500;
+    }
+
+    .form-input {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.95rem;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-input:disabled {
+        background-color: #f1f5f9;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+    .form-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+</style>

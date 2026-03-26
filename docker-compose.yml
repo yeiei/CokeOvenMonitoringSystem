@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  # SQL Server 数据库（生产环境）
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - cokeoven-network
+
+  # MySQL 数据库（开发环境）
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "rootpassword"
+      MYSQL_DATABASE: "CokeOvenDB"
+      MYSQL_USER: "cokeoven"
+      MYSQL_PASSWORD: "cokeovenpass"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - cokeoven-network
+
+  # API 服务
+  api:
+    build:
+      context: ./src/CokeOvenMonitoringSystem.API
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=CokeOvenDB;User=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=true"
+      ConnectionStrings__MySqlConnection: "Server=mysql;Database=CokeOvenDB;User=cokeoven;Password=cokeovenpass"
+    ports:
+      - "5000:80"
+      - "5001:443"
+    depends_on:
+      - sqlserver
+      - mysql
+    networks:
+      - cokeoven-network
+    volumes:
+      - ./logs/api:/app/logs
+
+  # 客户端（如果需要容器化）
+  # client:
+  #   build:
+  #     context: ./src/CokeOvenMonitoringSystem.Client
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "8080:80"
+  #   depends_on:
+  #     - api
+  #   networks:
+  #     - cokeoven-network
+
+  # Redis 缓存（可选）
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - cokeoven-network
+    volumes:
+      - redis_data:/data
+
+  # Seq 日志服务器（可选）
+  seq:
+    image: datalust/seq:latest
+    environment:
+      ACCEPT_EULA: "Y"
+    ports:
+      - "5341:80"
+      - "5342:5341"
+    networks:
+      - cokeoven-network
+    volumes:
+      - seq_data:/data
+
+networks:
+  cokeoven-network:
+    driver: bridge
+
+volumes:
+  sqlserver_data:
+  mysql_data:
+  redis_data:
+  seq_data:

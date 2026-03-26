@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推焦记录 - 焦炉车辆作业管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/record.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="system-title">焦炉车辆作业管理系统</h1>
+            </div>
+            <div class="header-center">
+                <nav class="nav-tabs">
+                    <a href="index.html" class="nav-tab">主界面</a>
+                    <a href="status.html" class="nav-tab">焦车状态</a>
+                    <a href="data.html" class="nav-tab">实时数据</a>
+                    <a href="alarm.html" class="nav-tab">故障报警</a>
+                    <a href="plan.html" class="nav-tab">推焦计划</a>
+                    <a href="record.html" class="nav-tab active">推焦记录</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="time-display" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content record-page">
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>炉区</label>
+                    <select id="areaFilter">
+                        <option value="">全部</option>
+                        <option value="1">1#炉区</option>
+                        <option value="2">2#炉区</option>
+                        <option value="3">3#炉区</option>
+                        <option value="4">4#炉区</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>开始时间</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="filter-group">
+                    <label>结束时间</label>
+                    <input type="date" id="endDate">
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" onclick="queryRecords()">查询</button>
+                    <button class="btn btn-secondary" onclick="exportRecords()">导出</button>
+                </div>
+            </div>
+
+            <!-- 记录表格 -->
+            <div class="record-table-wrapper">
+                <table class="record-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">炉区</th>
+                            <th rowspan="2">炉号</th>
+                            <th rowspan="2">班组</th>
+                            <th colspan="3" class="group-header">装煤信息</th>
+                            <th colspan="2" class="group-header">计划时间</th>
+                            <th colspan="2" class="group-header">推焦时间</th>
+                            <th rowspan="2">实际结焦时间</th>
+                            <th rowspan="2">熄焦方式</th>
+                            <th rowspan="2">最大推焦电流</th>
+                            <th rowspan="2">最大装煤电流</th>
+                            <th rowspan="2">状态</th>
+                        </tr>
+                        <tr>
+                            <th>开始时间</th>
+                            <th>结束时间</th>
+                            <th>煤重(t)</th>
+                            <th>推焦</th>
+                            <th>结焦</th>
+                            <th>开始</th>
+                            <th>结束</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordTableBody">
+                        <tr>
+                            <td>1#炉区</td>
+                            <td>046</td>
+                            <td>甲班</td>
+                            <td>2020-03-18 08:00</td>
+                            <td>2020-03-18 08:15</td>
+                            <td>28.5</td>
+                            <td>2020-03-18 09:15</td>
+                            <td>19h 15m</td>
+                            <td>2020-03-18 09:20</td>
+                            <td>2020-03-18 09:35</td>
+                            <td>19h 20m</td>
+                            <td>干熄</td>
+                            <td>280</td>
+                            <td>150</td>
+                            <td><span class="status-badge success">成功</span></td>
+                        </tr>
+                        <tr>
+                            <td>1#炉区</td>
+                            <td>045</td>
+                            <td>甲班</td>
+                            <td>2020-03-18 07:30</td>
+                            <td>2020-03-18 07:45</td>
+                            <td>27.8</td>
+                            <td>2020-03-18 08:45</td>
+                            <td>19h 15m</td>
+                            <td>2020-03-18 08:50</td>
+                            <td>2020-03-18 09:05</td>
+                            <td>19h 20m</td>
+                            <td>干熄</td>
+                            <td>275</td>
+                            <td>145</td>
+                            <td><span class="status-badge success">成功</span></td>
+                        </tr>
+                        <tr>
+                            <td>1#炉区</td>
+                            <td>044</td>
+                            <td>甲班</td>
+                            <td>2020-03-18 07:00</td>
+                            <td>2020-03-18 07:15</td>
+                            <td>28.0</td>
+                            <td>2020-03-18 08:15</td>
+                            <td>19h 15m</td>
+                            <td>2020-03-18 08:18</td>
+                            <td>2020-03-18 08:33</td>
+                            <td>19h 18m</td>
+                            <td>水熄</td>
+                            <td>285</td>
+                            <td>152</td>
+                            <td><span class="status-badge success">成功</span></td>
+                        </tr>
+                        <tr>
+                            <td>2#炉区</td>
+                            <td>128</td>
+                            <td>乙班</td>
+                            <td>2020-03-18 06:30</td>
+                            <td>2020-03-18 06:45</td>
+                            <td>27.5</td>
+                            <td>2020-03-18 07:45</td>
+                            <td>19h 15m</td>
+                            <td>2020-03-18 07:50</td>
+                            <td>2020-03-18 08:05</td>
+                            <td>19h 20m</td>
+                            <td>干熄</td>
+                            <td>270</td>
+                            <td>148</td>
+                            <td><span class="status-badge success">成功</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 详细信息面板 -->
+            <div class="detail-panels">
+                <div class="detail-panel">
+                    <h3>机侧操作记录</h3>
+                    <div class="detail-grid">
+                        <div class="detail-row">
+                            <span class="label">摘门时间</span>
+                            <span class="value" id="machineSideDoorOpen">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">关门时间</span>
+                            <span class="value" id="machineSideDoorClose">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-panel">
+                    <h3>焦侧操作记录</h3>
+                    <div class="detail-grid">
+                        <div class="detail-row">
+                            <span class="label">摘门时间</span>
+                            <span class="value" id="cokeSideDoorOpen">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">关门时间</span>
+                            <span class="value" id="cokeSideDoorClose">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-panel">
+                    <h3>熄焦操作记录</h3>
+                    <div class="detail-grid">
+                        <div class="detail-row">
+                            <span class="label">淋水开始</span>
+                            <span class="value" id="waterStart">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">淋水结束</span>
+                            <span class="value" id="waterEnd">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">卸焦时间</span>
+                            <span class="value" id="unloadingTime">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-panel">
+                    <h3>干熄焦记录</h3>
+                    <div class="detail-grid">
+                        <div class="detail-row">
+                            <span class="label">接空罐时间</span>
+                            <span class="value" id="emptyCanTime">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">送满罐时间</span>
+                            <span class="value" id="fullCanTime">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <span class="page-info">当前第 <strong>1</strong> 页/共 <strong>20</strong> 页</span>
+                <div class="page-buttons">
+                    <button class="btn btn-small">|&lt;&lt;</button>
+                    <button class="btn btn-small">&lt;&lt;</button>
+                    <button class="btn btn-small active">1</button>
+                    <button class="btn btn-small">2</button>
+                    <button class="btn btn-small">3</button>
+                    <button class="btn btn-small">&gt;&gt;</button>
+                    <button class="btn btn-small">&gt;&gt;|</button>
+                </div>
+                <div class="page-jump">
+                    <span>转到第</span>
+                    <input type="number" value="1" min="1" max="20">
+                    <span>页</span>
+                    <button class="btn btn-small">跳转</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 更新时间
+        function updateTime() {
+            document.getElementById('currentTime').textContent = new Date().toLocaleTimeString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+        
+        // 查询记录
+        function queryRecords() {
+            console.log('查询记录');
+        }
+        
+        // 导出记录
+        function exportRecords() {
+            console.log('导出记录');
+        }
+    </script>
+</body>
+</html>

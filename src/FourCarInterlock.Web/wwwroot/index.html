@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>焦炉车辆作业管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aspnet-signalr/1.1.4/signalr.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="system-title">焦炉车辆作业管理系统</h1>
+            </div>
+            <div class="header-center">
+                <div class="company-name">湖南千盟物联信息技术有限公司</div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    用户名：<span id="userName">Admin</span> &nbsp;&nbsp;
+                    权限：<span id="userRole">控制</span> &nbsp;&nbsp;
+                    登录时间：<span id="loginTime">--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 信息栏 -->
+        <div class="info-bar">
+            <div class="info-item">
+                <span class="info-label">当前时间</span>
+                <span class="info-value" id="currentDate">2020-03-18</span>
+                <span class="info-value time" id="currentTime">09:10</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">计划时间</span>
+                <span class="info-value time" id="planTime">09:15</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label highlight">炉号</span>
+                <span class="info-value highlight" id="currentOven">046 炉</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">班组</span>
+                <span class="info-value" id="currentTeam">甲班</span>
+            </div>
+            <div class="info-item alarm-indicator">
+                <span class="info-label alarm">警报</span>
+                <span class="info-value alarm-count" id="alarmCount">0</span>
+            </div>
+            <div class="info-item">
+                <button class="btn btn-danger btn-emergency" id="emergencyStopBtn" onclick="triggerEmergencyStop()">
+                    紧急停止
+                </button>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧模式选择 -->
+            <div class="sidebar">
+                <div class="mode-section">
+                    <h3>模式</h3>
+                    <div class="mode-list">
+                        <div class="mode-item" data-mode="auto">
+                            <span class="mode-name">自动</span>
+                            <span class="mode-status" id="modeAuto">●</span>
+                        </div>
+                        <div class="mode-item" data-mode="manual">
+                            <span class="mode-name">手动</span>
+                            <span class="mode-status" id="modeManual">○</span>
+                        </div>
+                        <div class="mode-item" data-mode="simulation">
+                            <span class="mode-name">仿真</span>
+                            <span class="mode-status" id="modeSimulation">○</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="vehicle-list">
+                    <h3>车辆</h3>
+                    <div class="vehicle-item active" data-vehicle="pusher">
+                        <span class="vehicle-icon">🚃</span>
+                        <span class="vehicle-name">推焦车</span>
+                    </div>
+                    <div class="vehicle-item" data-vehicle="guide">
+                        <span class="vehicle-icon">🚃</span>
+                        <span class="vehicle-name">拦焦车</span>
+                    </div>
+                    <div class="vehicle-item" data-vehicle="quenching">
+                        <span class="vehicle-icon">🚃</span>
+                        <span class="vehicle-name">熄焦车</span>
+                    </div>
+                    <div class="vehicle-item" data-vehicle="coal">
+                        <span class="vehicle-icon">🚃</span>
+                        <span class="vehicle-name">装煤车</span>
+                    </div>
+                    <div class="vehicle-item" data-vehicle="dust">
+                        <span class="vehicle-icon">🚃</span>
+                        <span class="vehicle-name">除尘车</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中间动画区域 -->
+            <div class="animation-area">
+                <div class="oven-display">
+                    <!-- 焦炉动画将在这里渲染 -->
+                    <div class="oven-track" id="ovenTrack">
+                        <!-- 焦炉孔位 -->
+                        <div class="oven-holes" id="ovenHoles">
+                            <!-- 动态生成 -->
+                        </div>
+                        
+                        <!-- 车辆轨道 -->
+                        <div class="tracks">
+                            <div class="track" id="pusherTrack">
+                                <div class="vehicle-sprite vehicle-pusher" id="pusherSprite">
+                                    <div class="vehicle-body">推焦车</div>
+                                    <div class="vehicle-position-info">
+                                        <span class="pos-current" id="pusherPosCurrent">--</span>
+                                        <span class="pos-target" id="pusherPosTarget">--</span>
+                                        <span class="pos-speed" id="pusherPosSpeed">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="track" id="guideTrack">
+                                <div class="vehicle-sprite vehicle-guide" id="guideSprite">
+                                    <div class="vehicle-body">拦焦车</div>
+                                    <div class="vehicle-position-info">
+                                        <span class="pos-current" id="guidePosCurrent">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="track" id="quenchingTrack">
+                                <div class="vehicle-sprite vehicle-quenching" id="quenchingSprite">
+                                    <div class="vehicle-body">熄焦车</div>
+                                    <div class="vehicle-position-info">
+                                        <span class="pos-current" id="quenchingPosCurrent">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="track" id="coalTrack">
+                                <div class="vehicle-sprite vehicle-coal" id="coalSprite">
+                                    <div class="vehicle-body">装煤车</div>
+                                    <div class="vehicle-position-info">
+                                        <span class="pos-current" id="coalPosCurrent">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 联锁状态 -->
+                <div class="interlock-bar">
+                    <div class="interlock-item">
+                        <span class="interlock-label">一级允推</span>
+                        <span class="interlock-indicator" id="interlock1">
+                            <span class="indicator-light off"></span>
+                        </span>
+                    </div>
+                    <div class="interlock-item">
+                        <span class="interlock-label">二级允推</span>
+                        <span class="interlock-indicator" id="interlock2">
+                            <span class="indicator-light off"></span>
+                        </span>
+                    </div>
+                    <div class="interlock-item">
+                        <span class="interlock-label">推焦连锁</span>
+                        <span class="interlock-indicator" id="interlock3">
+                            <span class="indicator-light off"></span>
+                        </span>
+                    </div>
+                    <div class="interlock-item">
+                        <span class="interlock-label">摘门允许</span>
+                        <span class="interlock-indicator" id="interlock4">
+                            <span class="indicator-light off"></span>
+                        </span>
+                    </div>
+                    <div class="interlock-item">
+                        <span class="interlock-label">走行连锁</span>
+                        <span class="interlock-indicator" id="interlock5">
+                            <span class="indicator-light off"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧车辆详情 -->
+            <div class="vehicle-details">
+                <div class="detail-card" id="pusherDetail">
+                    <h4>推焦车 <span class="vehicle-code">W1</span></h4>
+                    <div class="detail-row">
+                        <span class="detail-label">当前</span>
+                        <span class="detail-value" id="pusherCurrent">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">目标</span>
+                        <span class="detail-value" id="pusherTarget">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">速度</span>
+                        <span class="detail-value" id="pusherSpeed">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">电流</span>
+                        <span class="detail-value" id="pusherCurrentA">--</span>
+                    </div>
+                    <div class="detail-row status-row">
+                        <span class="detail-label">状态</span>
+                        <span class="detail-value status-badge" id="pusherStatus">离线</span>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn btn-small btn-control" onclick="sendCommand('W1', 'forward')">前进</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('W1', 'backward')">后退</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('W1', 'stop')">停止</button>
+                    </div>
+                </div>
+
+                <div class="detail-card" id="guideDetail">
+                    <h4>拦焦车 <span class="vehicle-code">L1</span></h4>
+                    <div class="detail-row">
+                        <span class="detail-label">当前</span>
+                        <span class="detail-value" id="guideCurrent">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">目标</span>
+                        <span class="detail-value" id="guideTarget">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">速度</span>
+                        <span class="detail-value" id="guideSpeed">--</span>
+                    </div>
+                    <div class="detail-row status-row">
+                        <span class="detail-label">状态</span>
+                        <span class="detail-value status-badge" id="guideStatus">离线</span>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn btn-small btn-control" onclick="sendCommand('L1', 'forward')">前进</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('L1', 'backward')">后退</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('L1', 'stop')">停止</button>
+                    </div>
+                </div>
+
+                <div class="detail-card" id="quenchingDetail">
+                    <h4>熄焦车 <span class="vehicle-code">X1</span></h4>
+                    <div class="detail-row">
+                        <span class="detail-label">当前</span>
+                        <span class="detail-value" id="quenchingCurrent">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">目标</span>
+                        <span class="detail-value" id="quenchingTarget">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">速度</span>
+                        <span class="detail-value" id="quenchingSpeed">--</span>
+                    </div>
+                    <div class="detail-row status-row">
+                        <span class="detail-label">状态</span>
+                        <span class="detail-value status-badge" id="quenchingStatus">离线</span>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn btn-small btn-control" onclick="sendCommand('X1', 'forward')">前进</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('X1', 'backward')">后退</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('X1', 'stop')">停止</button>
+                    </div>
+                </div>
+
+                <div class="detail-card" id="coalDetail">
+                    <h4>装煤车 <span class="vehicle-code">M1</span></h4>
+                    <div class="detail-row">
+                        <span class="detail-label">当前</span>
+                        <span class="detail-value" id="coalCurrent">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">目标</span>
+                        <span class="detail-value" id="coalTarget">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">速度</span>
+                        <span class="detail-value" id="coalSpeed">--</span>
+                    </div>
+                    <div class="detail-row status-row">
+                        <span class="detail-label">状态</span>
+                        <span class="detail-value status-badge" id="coalStatus">离线</span>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn btn-small btn-control" onclick="sendCommand('M1', 'forward')">前进</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('M1', 'backward')">后退</button>
+                        <button class="btn btn-small btn-control" onclick="sendCommand('M1', 'stop')">停止</button>
+                    </div>
+                </div>
+
+                <!-- 一键循环按钮 -->
+                <div class="cycle-control">
+                    <button class="btn btn-cycle" id="cycleBtn" onclick="toggleCycle()">
+                        一键循环
+                    </button>
+                    <div class="cycle-status" id="cycleStatus">自动</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部报警栏 -->
+        <div class="alarm-bar">
+            <div class="alarm-header">
+                <span class="alarm-title">报警信息</span>
+                <span class="alarm-count" id="alarmCountBadge">0</span>
+            </div>
+            <div class="alarm-content" id="alarmContent">
+                <div class="alarm-item" id="alarmList">
+                    <!-- 动态添加报警 -->
+                    <span class="no-alarm">暂无报警</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 车辆调度对话框 -->
+    <div class="modal" id="dispatchModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>车辆调度</h3>
+                <span class="close" onclick="closeDispatchModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p class="warning-text">手动调度车辆存在风险,请慎重</p>
+                <div class="dispatch-form">
+                    <label>熄焦车调度：</label>
+                    <select id="dispatchSelect">
+                        <option value="0">0#车</option>
+                        <option value="1">1#车</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDispatchModal()">取消</button>
+                <button class="btn btn-primary" onclick="confirmDispatch()">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

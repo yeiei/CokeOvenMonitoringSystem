@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Description>WinForms 客户端 - 焦炉车辆定位联锁监控系统</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms 控件库 -->
+    <PackageReference Include="DevExpress.Win" Version="23.2.3" />
+    <PackageReference Include="DevExpress.Charts" Version="23.2.3" />
+    <PackageReference Include="DevExpress.XtraReports" Version="23.2.3" />
+
+    <!-- 图表控件 -->
+    <PackageReference Include="OxyPlot.Wpf" Version="2.1.2" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+
+    <!-- 报表控件 -->
+    <PackageReference Include="FastReport.OpenSource" Version="2023.2.0" />
+
+    <!-- 数据绑定 -->
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+
+    <!-- 网络通信 -->
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="8.0.0" />
+    <PackageReference Include="System.Net.Http.Json" Version="8.0.0" />
+
+    <!-- 日志 -->
+    <PackageReference Include="Serilog" Version="3.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="5.0.1" />
+
+    <!-- 工具类 -->
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CokeOvenMonitoringSystem.Shared\CokeOvenMonitoringSystem.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

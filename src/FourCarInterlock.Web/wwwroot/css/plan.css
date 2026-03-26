@@ -1,0 +1,193 @@
+/* 推焦计划界面样式 */
+
+.plan-page {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+/* 筛选栏 */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 20px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.filter-group select {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 120px;
+}
+
+.filter-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+/* 操作栏 */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.action-left, .action-right {
+    display: flex;
+    gap: 10px;
+}
+
+/* 计划表格 */
+.plan-table {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.plan-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.plan-table th,
+.plan-table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.plan-table th {
+    background: rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.plan-table td {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.plan-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.plan-table tr.completed {
+    opacity: 0.6;
+}
+
+.plan-table td.highlight {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.plan-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* 状态标签 */
+.status-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-badge.pending {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--primary-color);
+}
+
+.status-badge.running {
+    background: rgba(255, 204, 0, 0.2);
+    color: var(--warning-color);
+}
+
+.status-badge.completed {
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--success-color);
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.page-info {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.page-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.page-buttons .btn.active {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .filter-bar {
+        flex-wrap: wrap;
+    }
+    
+    .filter-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .plan-table {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .action-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .action-left, .action-right {
+        width: 100%;
+        justify-content: center;
+    }
+}

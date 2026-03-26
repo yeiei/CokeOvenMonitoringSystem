@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推焦计划 - 焦炉车辆作业管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/plan.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="system-title">焦炉车辆作业管理系统</h1>
+            </div>
+            <div class="header-center">
+                <nav class="nav-tabs">
+                    <a href="index.html" class="nav-tab">主界面</a>
+                    <a href="status.html" class="nav-tab">焦车状态</a>
+                    <a href="data.html" class="nav-tab">实时数据</a>
+                    <a href="alarm.html" class="nav-tab">故障报警</a>
+                    <a href="plan.html" class="nav-tab">推焦计划</a>
+                    <a href="record.html" class="nav-tab active">推焦计划</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="time-display" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content plan-page">
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>炉区</label>
+                    <select id="areaFilter">
+                        <option value="">全部炉区</option>
+                        <option value="1">1#炉区</option>
+                        <option value="2">2#炉区</option>
+                        <option value="3">3#炉区</option>
+                        <option value="4">4#炉区</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>班组</label>
+                    <select id="teamFilter">
+                        <option value="">全部班组</option>
+                        <option value="甲班">甲班</option>
+                        <option value="乙班">乙班</option>
+                        <option value="丙班">丙班</option>
+                        <option value="丁班">丁班</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>状态</label>
+                    <select id="statusFilter">
+                        <option value="">全部状态</option>
+                        <option value="pending">待执行</option>
+                        <option value="running">执行中</option>
+                        <option value="completed">已完成</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" onclick="queryPlans()">查询</button>
+                    <button class="btn btn-secondary" onclick="resetFilters()">重置</button>
+                </div>
+            </div>
+
+            <!-- 操作栏 -->
+            <div class="action-bar">
+                <div class="action-left">
+                    <button class="btn btn-success" onclick="editPlan()">计划编辑</button>
+                    <button class="btn btn-warning" onclick="modifyPlan()">点修改</button>
+                    <button class="btn btn-secondary" onclick="blockModify()">块修改</button>
+                    <button class="btn btn-secondary" onclick="rearrange()">重排</button>
+                </div>
+                <div class="action-right">
+                    <button class="btn btn-primary" onclick="exportPlan()">导出</button>
+                    <button class="btn btn-secondary" onclick="printPlan()">打印</button>
+                </div>
+            </div>
+
+            <!-- 计划表格 -->
+            <div class="plan-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>序号</th>
+                            <th>炉区</th>
+                            <th>班组</th>
+                            <th>班组排序</th>
+                            <th>炉孔号</th>
+                            <th>上次装煤时间</th>
+                            <th>计划推焦时间</th>
+                            <th>结焦时间</th>
+                            <th>状态</th>
+                            <th>煤重(t)</th>
+                            <th>是否检修</th>
+                            <th>熄焦方式</th>
+                        </tr>
+                    </thead>
+                    <tbody id="planTableBody">
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>1</td>
+                            <td>1#炉区</td>
+                            <td>甲班</td>
+                            <td>1</td>
+                            <td>046</td>
+                            <td>2020-03-18 08:00</td>
+                            <td class="highlight">2020-03-18 09:15</td>
+                            <td>19h 15m</td>
+                            <td><span class="status-badge pending">待执行</span></td>
+                            <td>28.5</td>
+                            <td>否</td>
+                            <td>干熄</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>2</td>
+                            <td>1#炉区</td>
+                            <td>甲班</td>
+                            <td>2</td>
+                            <td>047</td>
+                            <td>2020-03-18 08:30</td>
+                            <td>2020-03-18 09:45</td>
+                            <td>19h 15m</td>
+                            <td><span class="status-badge pending">待执行</span></td>
+                            <td>27.8</td>
+                            <td>否</td>
+                            <td>干熄</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>3</td>
+                            <td>1#炉区</td>
+                            <td>甲班</td>
+                            <td>3</td>
+                            <td>048</td>
+                            <td>2020-03-18 09:00</td>
+                            <td>2020-03-18 10:15</td>
+                            <td>19h 15m</td>
+                            <td><span class="status-badge running">执行中</span></td>
+                            <td>28.2</td>
+                            <td>否</td>
+                            <td>水熄</td>
+                        </tr>
+                        <tr class="completed">
+                            <td><input type="checkbox"></td>
+                            <td>4</td>
+                            <td>1#炉区</td>
+                            <td>甲班</td>
+                            <td>4</td>
+                            <td>045</td>
+                            <td>2020-03-17 14:00</td>
+                            <td>2020-03-18 08:45</td>
+                            <td>18h 45m</td>
+                            <td><span class="status-badge completed">已完成</span></td>
+                            <td>28.0</td>
+                            <td>否</td>
+                            <td>干熄</td>
+                        </tr>
+                        <tr class="completed">
+                            <td><input type="checkbox"></td>
+                            <td>5</td>
+                            <td>1#炉区</td>
+                            <td>甲班</td>
+                            <td>5</td>
+                            <td>044</td>
+                            <td>2020-03-17 13:30</td>
+                            <td>2020-03-18 08:15</td>
+                            <td>18h 45m</td>
+                            <td><span class="status-badge completed">已完成</span></td>
+                            <td>27.5</td>
+                            <td>否</td>
+                            <td>干熄</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <span class="page-info">共 55 条记录</span>
+                <div class="page-buttons">
+                    <button class="btn btn-small">|&lt;&lt;</button>
+                    <button class="btn btn-small">&lt;&lt;</button>
+                    <button class="btn btn-small active">1</button>
+                    <button class="btn btn-small">2</button>
+                    <button class="btn btn-small">3</button>
+                    <button class="btn btn-small">&gt;&gt;</button>
+                    <button class="btn btn-small">&gt;&gt;|</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 更新时间
+        function updateTime() {
+            document.getElementById('currentTime').textContent = new Date().toLocaleTimeString('zh-CN');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+        
+        // 全选
+        document.getElementById('selectAll').addEventListener('change', function() {
+            const checks = document.querySelectorAll('#planTableBody input[type="checkbox"]');
+            checks.forEach(c => c.checked = this.checked);
+        });
+        
+        // 查询计划
+        function queryPlans() {
+            console.log('查询计划');
+        }
+        
+        // 重置筛选
+        function resetFilters() {
+            document.getElementById('areaFilter').value = '';
+            document.getElementById('teamFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+        }
+        
+        // 编辑计划
+        function editPlan() {
+            alert('打开计划编辑器');
+        }
+        
+        // 点修改
+        function modifyPlan() {
+            alert('选择要修改的计划项');
+        }
+        
+        // 块修改
+        function blockModify() {
+            alert('块修改模式');
+        }
+        
+        // 重排
+        function rearrange() {
+            alert('计划重排');
+        }
+        
+        // 导出
+        function exportPlan() {
+            console.log('导出计划');
+        }
+        
+        // 打印
+        function printPlan() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
